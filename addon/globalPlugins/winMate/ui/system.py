@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
+
 import ui
 import wx
 
@@ -11,7 +13,7 @@ from ..core.tasks import Job
 from ..core.text import format_size
 from ..features import cleaner, integrity, network, processes, services, startup, tweaks
 from ..i18n import _
-from .base import CheckListDialog, ListDialog, TaskDialog
+from .base import CheckListDialog, ListDialog, TaskDialog, assign_access_keys
 
 REFRESH_MS = 3000
 
@@ -29,9 +31,7 @@ class ProcessesDialog(ListDialog):
 			(_("Refresh (F5)"), self.refresh),
 		)
 		self.list.Bind(wx.EVT_KEY_DOWN, self._on_list_key)
-		self._auto = wx.Timer(self)
-		self.Bind(wx.EVT_TIMER, lambda _event: self._auto_refresh(), self._auto)
-		self._auto.Start(REFRESH_MS)
+		self.make_timer(self._auto_refresh).Start(REFRESH_MS)
 		self.list.SetFocus()
 		self.refresh()
 
@@ -56,8 +56,6 @@ class ProcessesDialog(ListDialog):
 
 	def _auto_refresh(self) -> None:
 		"""Keep the order and the selected line still while the user is reading the list."""
-		if self.busy or not self.in_front:
-			return
 
 		def show(apps: list[processes.AppGroup]) -> None:
 			order = {item.key: place for place, item in enumerate(self.items)}
@@ -67,7 +65,7 @@ class ProcessesDialog(ListDialog):
 			self.set_items([known.get(item.key, item) if item.key == reading else item for item in apps])
 			self.set_status(_("Programs and processes: {count}.").format(count=len(self.visible)))
 
-		self.start_read(self._status.GetValue(), lambda job: processes.list_apps(), show)
+		self.poll(processes.list_apps, show)
 
 	def _on_list_key(self, event: wx.KeyEvent) -> None:
 		if event.GetKeyCode() == wx.WXK_DELETE:
@@ -122,15 +120,19 @@ class ProcessesDialog(ListDialog):
 
 
 class StartupDialog(ListDialog):
+	"""The state is a part of every line, and the button says what it will do."""
+
 	def __init__(self, parent: wx.Window | None, app: App) -> None:
 		super().__init__(parent, app, _("Programs that start with Windows"))
 		self.build_list(_("Programs:"))
 		self._toggle, self._details, _refresh = self.finish(
-			(_("Switch on or off (Space)"), self._on_toggle),
+			(_("Switch off (Space)"), self._on_toggle),
 			(_("Command line"), self._on_details),
 			(_("Refresh (F5)"), self.refresh),
 		)
 		self.list.Bind(wx.EVT_CHAR, self._on_list_char)
+		# Another program, for example Task Manager, may switch entries too.
+		self.make_timer(lambda: self.poll(startup.list_entries, self._show)).Start(REFRESH_MS)
 		self.list.SetFocus()
 		self.refresh()
 
@@ -138,14 +140,25 @@ class StartupDialog(ListDialog):
 		return item.machine, item.approved_key, item.name
 
 	def update_controls(self) -> None:
-		self._toggle.Enable(self.selected is not None)
-		self._details.Enable(self.selected is not None)
+		item = self.selected
+		self._toggle.Enable(item is not None)
+		self._details.Enable(item is not None)
+		if item is not None:
+			label = _("Switch off (Space)") if item.enabled else _("Switch on (Space)")
+			if self._toggle.GetLabel().replace("&", "") != label:
+				self._toggle.SetLabel(label)
+				assign_access_keys(self)
+				self.Layout()
+
+	def _show(self, entries: list[startup.StartupEntry]) -> None:
+		self.set_items(entries)
+		enabled = sum(item.enabled for item in entries)
+		self._total = _("Programs: {total}, switched on: {enabled}.").format(total=len(entries), enabled=enabled)
 
 	def refresh(self) -> None:
 		def show(entries: list[startup.StartupEntry]) -> None:
-			self.set_items(entries)
-			enabled = sum(item.enabled for item in entries)
-			self.say(_("Programs: {total}, switched on: {enabled}.").format(total=len(entries), enabled=enabled))
+			self._show(entries)
+			self.say(self._total)
 
 		self.start_read(_("Reading the startup list..."), lambda job: startup.list_entries(), show)
 
@@ -161,8 +174,15 @@ class StartupDialog(ListDialog):
 			return
 		enable = not item.enabled
 
-		def done(_outcome: Outcome) -> None:
-			self.start_read(self._status.GetValue(), lambda job: startup.list_entries(), self.set_items)
+		def done(outcome: Outcome) -> None:
+			# The line and the button change before NVDA reads the control that gets the focus back.
+			if outcome.ok:
+				self._show(
+					[
+						replace(entry, enabled=enable) if self.key(entry) == self.key(item) else entry
+						for entry in self.items
+					]
+				)
 
 		self.start_change(
 			_("Switching on {name}...").format(name=item.name)
@@ -419,10 +439,11 @@ class CleanerDialog(CheckListDialog):
 		super().__init__(parent, app, _("Clean up Windows"))
 		self.build_checklist(_("What to clean:"))
 		self._clean, _refresh = self.finish((_("Clean..."), self._on_clean), (_("Count again (F5)"), self.refresh))
-		self.list.SetFocus()
+		self._status.SetFocus()
 		self.refresh()
 
 	def update_controls(self) -> None:
+		super().update_controls()
 		self._clean.Enable(bool(self.items))
 
 	def refresh(self) -> None:

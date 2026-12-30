@@ -23,6 +23,13 @@ from .features.winget import WinGet
 from .i18n import _
 
 
+def installed_version() -> str:
+	"""Return the version of WinMate that is running."""
+	import addonHandler
+
+	return str(addonHandler.getCodeAddon().manifest["version"])
+
+
 def describe_error(error: BaseException) -> tuple[str, str]:
 	"""Turn an exception into a message and details. Unexpected ones go to the NVDA log."""
 	if isinstance(error, OperationCancelled):

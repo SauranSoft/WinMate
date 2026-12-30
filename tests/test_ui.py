@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import re
 import time
 import unittest
@@ -20,9 +21,9 @@ from globalPlugins import winMate  # noqa: E402
 from globalPlugins.winMate import commands, settings  # noqa: E402
 from globalPlugins.winMate.app import App  # noqa: E402
 from globalPlugins.winMate.core.result import Outcome, Status, WinMateError  # noqa: E402
-from globalPlugins.winMate.features import cleaner, network, winget  # noqa: E402
+from globalPlugins.winMate.features import cleaner, network, startup, updates, winget  # noqa: E402
 from globalPlugins.winMate.features.winget import Package  # noqa: E402
-from globalPlugins.winMate.ui import base, palette, preferences, programs, reports, system  # noqa: E402
+from globalPlugins.winMate.ui import base, palette, preferences, programs, reports, system, update  # noqa: E402
 
 PACKAGES = [
 	Package("Alpha", "Vendor.Alpha", "1", "2"),
@@ -204,6 +205,77 @@ class WindowTests(unittest.TestCase):
 				window.show_report("Title", "text")
 			report.assert_called_once()
 
+	def test_no_timer_outlives_its_window(self) -> None:
+		"""A timer of a destroyed window crashed NVDA."""
+		with mock.patch.object(cleaner, "scan", lambda job: []):
+			for factory in self.everything():
+				for how in ("Close", "Destroy"):
+					with self.subTest(factory.__name__, how=how):
+						window = factory(frame, self.app)
+						timers = list(window._timers)
+						window.make_timer(lambda: None).Start(50)
+						timers = list(window._timers)
+						getattr(window, how)()
+						self.assertFalse(any(timer.IsRunning() for timer in timers))
+
+	def test_only_the_base_window_creates_timers(self) -> None:
+		for path in (nvda.PLUGIN / "ui").glob("*.py"):
+			self.assertEqual(path.read_text(encoding="utf-8").count("wx.Timer("), path.name == "base.py", path.name)
+
+	def test_empty_check_list_cannot_have_the_focus(self) -> None:
+		with mock.patch.object(self.fake, "upgrades", lambda *args, **options: [], create=True):
+			window = self.open(programs.UpgradeDialog)
+			self.assertFalse(window.list.IsEnabled())
+			self.assertIs(window.current_target(), window._status)
+		window.refresh()
+		self.assertTrue(pump(lambda: not window.busy))
+		self.assertTrue(window.list.IsEnabled())
+
+	def test_startup_shows_the_state_and_names_the_action(self) -> None:
+		entries = [
+			startup.StartupEntry("Alpha", "a", False, "k", True),
+			startup.StartupEntry("Beta", "b", False, "k", False),
+		]
+		label = lambda: window._toggle.GetLabel().replace("&", "")  # noqa: E731
+		with mock.patch.object(startup, "list_entries", lambda: list(entries)):
+			window = self.open(system.StartupDialog)
+			self.assertEqual(
+				window.list.GetStrings(), ["Alpha, switched on, current user", "Beta, switched off, current user"]
+			)
+			self.assertEqual(label(), "Switch off (Space)")
+			window.list.SetSelection(1)
+			window.update_controls()
+			self.assertEqual(label(), "Switch on (Space)")
+			with mock.patch.object(startup, "set_enabled", lambda item, on, job: Outcome(Status.OK, "done")):
+				window._on_toggle()
+				self.assertTrue(pump(lambda: not window.busy))
+			self.assertEqual(label(), "Switch off (Space)")
+			self.assertEqual(window.list.GetString(1), "Beta, switched on, current user")
+			# Now Task Manager switches the entry off again.
+			with mock.patch.object(base.BaseDialog, "in_front", True):
+				window.poll(startup.list_entries, window._show)
+			self.assertTrue(pump(lambda: label() == "Switch on (Space)"))
+
+	def test_failed_switch_keeps_the_state(self) -> None:
+		entries = [startup.StartupEntry("Alpha", "a", False, "k", True)]
+		with (
+			mock.patch.object(startup, "list_entries", lambda: list(entries)),
+			mock.patch.object(startup, "set_enabled", lambda item, on, job: Outcome(Status.FAILED, "no")),
+		):
+			window = self.open(system.StartupDialog)
+			window._on_toggle()
+			self.assertTrue(pump(lambda: not window.busy))
+			self.assertIn("Switch off", window._toggle.GetLabel().replace("&", ""))
+
+	def test_old_poll_result_is_dropped(self) -> None:
+		window = self.open(system.IntegrityDialog)
+		seen: list = []
+		with mock.patch.object(base.BaseDialog, "in_front", True):
+			window.poll(lambda: time.sleep(0.1) or "old", seen.append)
+		window.start_read("x", lambda job: None, lambda result: None)
+		pump(lambda: not window._polling)
+		self.assertEqual(seen, [])
+
 	def test_closing_during_work_is_safe(self) -> None:
 		window = programs.UninstallDialog(frame, self.app)
 		window.start_read("x", lambda job: time.sleep(0.2), lambda result: self.fail("delivered to a closed window"))
@@ -251,13 +323,107 @@ class WindowTests(unittest.TestCase):
 			self.assertTrue(pump(lambda: "cleared" in nvda.spoken))
 
 
+RELEASE = updates.Release("9.0.0", "- News", "https://example", 1, "0" * 64)
+
+
+class UpdateTests(unittest.TestCase):
+	setUp = WindowTests.setUp
+	open = WindowTests.open
+
+	def check(self, *answers) -> tuple[update.StartupCheck, list]:
+		shown: list = []
+		queue = iter(answers)
+
+		def find(current, job):
+			answer = next(queue)
+			if isinstance(answer, Exception):
+				raise answer
+			return answer
+
+		check = update.StartupCheck(self.app)
+		self.addCleanup(check.stop)
+		for patch in (
+			mock.patch.object(updates, "find_update", find),
+			mock.patch.object(update, "show_update", lambda app, release: shown.append(release)),
+			mock.patch.object(update, "START_DELAY_MS", 1),
+			mock.patch.object(update, "RETRY_DELAY_MS", 1),
+		):
+			patch.start()
+			self.addCleanup(patch.stop)
+		return check, shown
+
+	def test_new_version_is_offered_after_start(self) -> None:
+		check, shown = self.check(updates.ConnectionFailed("no network yet"), RELEASE)
+		check.start()
+		self.assertTrue(pump(lambda: bool(shown)))
+		self.assertEqual(nvda.spoken, [])
+
+	def test_silent_without_news_or_network(self) -> None:
+		check, shown = self.check(*[updates.ConnectionFailed("x")] * 3)
+		check.start()
+		pump(lambda: False, 0.4)
+		self.assertEqual((check._attempts, shown, nvda.spoken), (3, [], []))
+
+	def test_switched_off_check_does_not_run(self) -> None:
+		check, _shown = self.check()
+		with mock.patch.object(settings, "load", lambda: settings.Settings(checkUpdates=False)):
+			check.start()
+		pump(lambda: False, 0.1)
+		self.assertEqual(check._attempts, 0)
+
+	def test_skip_and_close(self) -> None:
+		before = settings.load()
+		self.addCleanup(settings.save, before)
+		self.open(update.UpdateDialog, RELEASE).Close()
+		self.assertEqual(settings.load().skippedVersion, "")
+		self.open(update.UpdateDialog, RELEASE)._on_skip()
+		self.assertEqual(settings.load().skippedVersion, "9.0.0")
+		check, shown = self.check(RELEASE)
+		check.start()
+		pump(lambda: False, 0.3)
+		self.assertEqual((check._attempts, shown), (1, []))
+
+	def test_update_installs_and_asks_for_restart(self) -> None:
+		import sys
+		import tempfile
+		import types
+
+		handle, name = tempfile.mkstemp(prefix="WinMateTest-")
+		path = nvda.Path(name)
+		restarted: list = []
+		installed: list = []
+		modules = {
+			"addonStore": types.ModuleType("addonStore"),
+			"addonStore.install": types.SimpleNamespace(installAddon=installed.append),
+			"gui.addonGui": types.SimpleNamespace(promptUserForRestart=lambda: restarted.append(1)),
+		}
+		with mock.patch.dict(sys.modules, modules), mock.patch.object(updates, "download", lambda release, job: path):
+			self.open(update.UpdateDialog, RELEASE)._on_update()
+			self.assertTrue(pump(lambda: bool(restarted)))
+		self.assertEqual(installed, [str(path)])
+		# The open file could not be deleted, and this did not stop the update.
+		self.assertTrue(path.exists())
+		os.close(handle)
+		path.unlink()
+		self.assertEqual(self.app.audit.recent(1)[0].action, "update")
+
+	def test_manual_check_always_answers(self) -> None:
+		with mock.patch.object(updates, "find_update", lambda current, job: None):
+			update.check_now(self.app)
+			self.assertTrue(pump(lambda: "WinMate 1.1.0 is the latest version." in nvda.spoken))
+
+
 class PluginTests(unittest.TestCase):
 	def test_plugin_life_cycle(self) -> None:
 		plugin = winMate.GlobalPlugin()
 		menu = frame.sysTrayIcon.toolsMenu
 		self.assertEqual(menu.GetMenuItemCount(), 1)
-		self.assertEqual(menu.GetMenuItems()[0].GetSubMenu().GetMenuItemCount(), 8)
+		self.assertEqual(menu.GetMenuItems()[0].GetSubMenu().GetMenuItemCount(), 9)
+		import core
+
+		self.assertEqual(len(core.postNvdaStartup.handlers), 1)
 		plugin.terminate()
+		self.assertEqual(core.postNvdaStartup.handlers, [])
 		self.assertEqual(menu.GetMenuItemCount(), 0)
 		import gui.settingsDialogs
 

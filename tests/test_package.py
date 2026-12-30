@@ -28,7 +28,7 @@ class PackageTests(unittest.TestCase):
 		self.assertIn("manifest.ini", self.files)
 		self.assertIn("globalPlugins/winMate/scripts/common.ps1", self.files)
 		for name in self.files:
-			self.assertRegex(name, r"\.(py|ps1|ini|mo|html)$")
+			self.assertRegex(name, r"\.(py|ps1|ini|mo|html|txt)$")
 			self.assertNotIn("__pycache__", name)
 
 	def test_no_personal_paths(self) -> None:

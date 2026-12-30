@@ -33,7 +33,8 @@ class StartupEntry:
 
 	def label(self) -> str:
 		scope = _("all users") if self.machine else _("current user")
-		return f"{self.name}, {scope}"
+		state = _("switched on") if self.enabled else _("switched off")
+		return f"{self.name}, {state}, {scope}"
 
 
 def _known_folder(identifier: str) -> Path | None:

@@ -71,7 +71,7 @@ def assign_access_keys(window: wx.Window) -> None:
 			continue
 		if child.GetId() in (wx.ID_OK, wx.ID_CANCEL):
 			continue
-		text = child.GetLabel()
+		text = child.GetLabel().replace("&", "")
 		usable = text.partition("(")[0]
 		places = [index for index, char in enumerate(usable) if char.isalpha()]
 		places.sort(key=lambda index: (index > 0 and usable[index - 1].isalpha(), index))
@@ -161,13 +161,34 @@ class TaskDialog(BaseDialog):
 		self._controls: list[wx.Window] = []
 		# The only control besides Cancel that works during a job, and only in queues.
 		self.skip_button: wx.Button | None = None
-		self._ticker = wx.Timer(self)
-		self._busy_timer = wx.Timer(self)
-		self.Bind(wx.EVT_TIMER, lambda _event: self._feedback and self._feedback.tick(), self._ticker)
-		self.Bind(wx.EVT_TIMER, lambda _event: self._show_busy(), self._busy_timer)
+		self._timers: list[wx.Timer] = []
+		self._ticker = self.make_timer(lambda: self._feedback and self._feedback.tick())
+		self._busy_timer = self.make_timer(self._show_busy)
+		self._generation = 0
+		self._polling = False
 		self.Bind(wx.EVT_CHAR_HOOK, self._on_key)
 		self.Bind(wx.EVT_CLOSE, self._on_close)
 		self.Bind(wx.EVT_ACTIVATE, self._on_activate)
+		self.Bind(wx.EVT_WINDOW_DESTROY, self._on_destroy)
+
+	def make_timer(self, handler: Callable[[], Any]) -> wx.Timer:
+		"""Create a timer that never outlives the window.
+
+		A running timer whose window has been destroyed makes wxWidgets use freed memory, which
+		closes the whole of NVDA.
+		"""
+		timer = wx.Timer(self)
+		self.Bind(wx.EVT_TIMER, lambda _event: handler(), timer)
+		self._timers.append(timer)
+		return timer
+
+	def _stop_timers(self) -> None:
+		for timer in self._timers:
+			timer.Stop()
+
+	def Destroy(self) -> bool:
+		self._stop_timers()
+		return super().Destroy()
 
 	# Construction
 
@@ -271,6 +292,7 @@ class TaskDialog(BaseDialog):
 				self._show_error(error)
 
 		self._feedback = self.app.feedback()
+		self._generation += 1
 		try:
 			self._job = self.app.tasks.start(
 				work, finished, exclusive=exclusive, window=self.GetHandle(), on_progress=self._on_progress
@@ -286,6 +308,23 @@ class TaskDialog(BaseDialog):
 			# A list that loads at once should not make the focus jump.
 			self._busy_timer.StartOnce(BUSY_DELAY_MS)
 		return True
+
+	def poll(self, work: Callable[[], Any], done: Callable[[Any], None]) -> None:
+		"""Refresh quietly while the user works in this window. It never delays or replaces a job."""
+		if self.busy or self._polling or not self.in_front:
+			return
+		self._polling = True
+		generation = self._generation
+
+		def finished(result: Any, error: BaseException | None) -> None:
+			if not self:
+				return
+			self._polling = False
+			# Data read before a later change would show the old state again.
+			if error is None and generation == self._generation:
+				done(result)
+
+		self.app.tasks.start(lambda _job: work(), finished)
 
 	def _show_busy(self) -> None:
 		if not self.busy or self._shown_busy:
@@ -343,6 +382,11 @@ class TaskDialog(BaseDialog):
 
 	# Events
 
+	def _on_destroy(self, event: wx.WindowDestroyEvent) -> None:
+		if event.GetEventObject() is self:
+			self._stop_timers()
+		event.Skip()
+
 	def _on_activate(self, event: wx.ActivateEvent) -> None:
 		event.Skip()
 		if event.GetActive() and self._pending_report is not None:
@@ -370,8 +414,6 @@ class TaskDialog(BaseDialog):
 	def _on_close(self, _event: wx.CloseEvent) -> None:
 		if self._job is not None:
 			self._job.cancel()
-		self._ticker.Stop()
-		self._busy_timer.Stop()
 		self.Destroy()
 
 
@@ -461,7 +503,13 @@ class CheckListDialog(TaskDialog):
 		self.add_buttons((_("Select all"), self.select_all), (_("Select none"), self.select_none))
 
 	def current_target(self) -> wx.Window | None:
-		return self.list
+		return self.list if self.items else self._status
+
+	def update_controls(self) -> None:
+		# NVDA's check list raises errors when an empty one has the focus.
+		if not self.items and self.list.HasFocus():
+			self._status.SetFocus()
+		self.list.Enable(bool(self.items))
 
 	def may_select_all(self, item: Any) -> bool:
 		return True
@@ -473,6 +521,8 @@ class CheckListDialog(TaskDialog):
 		if self.items:
 			self.list.SetSelection(0)
 		self.update_controls()
+		if self.items and self._status.HasFocus():
+			self.list.SetFocus()
 
 	@property
 	def checked(self) -> list[Any]:

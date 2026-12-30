@@ -1,4 +1,4 @@
-# WinMate 1.0.0: user guide
+# WinMate 1.1.0: user guide
 
 ## What WinMate does
 
@@ -75,7 +75,7 @@ Windows edition and build, processor, memory, disks, battery, running time and N
 
 ### Programs that start with Windows
 
-Space switches an entry on or off. The entry is not deleted, so you can always switch it on again.
+Every line says whether the program is switched on or switched off. The button is called Switch off or Switch on and changes together with the selected line. Space does the same. If another program changes the state, the list is updated by itself. The entry is not deleted, so you can always switch it on again.
 
 ### Quick settings
 
@@ -128,6 +128,17 @@ NVDA menu, Preferences, Settings, category WinMate.
 - Language of the programs you install.
 - Time limits for search and installation.
 - History of operations.
+- A check for a new version when NVDA starts, and the button Check for updates now.
+
+## Updating WinMate
+
+After NVDA starts, the add-on checks the releases page on GitHub. If there is a new version, a window opens with the list of changes and three buttons.
+
+- Update downloads the new version, checks its checksum and installs it. Then NVDA offers to restart.
+- Skip this version does not offer it again. WinMate will tell you about the next one.
+- Close leaves the decision until the next start of NVDA.
+
+If there is no new version or no internet, WinMate says nothing. You can check by hand with the command Check for WinMate updates in the menu or the palette. GitHub sees only an ordinary network request, no information about you is sent.
 
 ## Safety and privacy
 
@@ -143,6 +154,14 @@ NVDA menu, Preferences, Settings, category WinMate.
 - An installation ran out of time: raise the limit in the WinMate settings.
 - PowerShell is restricted by your organization: operations with administrator rights may be unavailable. Contact your administrator.
 - Unexpected error: open the NVDA log and attach it to your report. Check it for personal data first.
+
+## What is new in version 1.1.0
+
+- The startup window shows the state of every program, and the button names its action: Switch on or Switch off.
+- WinMate is updated through GitHub and offers a new version after NVDA starts.
+- Fixed an error that could close NVDA after the Processes window was closed.
+- Fixed errors in the NVDA log when the list of updates was empty.
+- After a repair of the Windows image WinMate advises you to run the full check again.
 
 ## What is new in version 1.0.0
 

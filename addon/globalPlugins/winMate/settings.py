@@ -25,6 +25,8 @@ SPEC = {
 	"progressMode": "option('beep', 'speech', 'both', 'off', default='beep')",
 	"beepVolume": "integer(min=10, max=100, default=30)",
 	"pulseIntervalSec": "integer(min=5, max=60, default=10)",
+	"checkUpdates": "boolean(default=True)",
+	"skippedVersion": "string(default='')",
 }
 
 
@@ -41,6 +43,8 @@ class Settings:
 	progressMode: str = "beep"
 	beepVolume: int = 30
 	pulseIntervalSec: int = 10
+	checkUpdates: bool = True
+	skippedVersion: str = ""
 
 
 def register() -> None:

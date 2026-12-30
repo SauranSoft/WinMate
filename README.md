@@ -13,12 +13,13 @@ English: WinMate is an NVDA add-on for managing Windows from the keyboard. See t
 - Обслуживание: очистка с предварительным подсчётом, проверка и восстановление системных файлов (SFC и DISM).
 - Службы Windows и быстрый перезапуск пропавшего звука.
 - Сеть: проверка подключения, серверы DNS, очистка кэша DNS, сброс сети.
+- Собственные обновления через GitHub: после запуска NVDA можно обновить, пропустить или закрыть.
 
 Интерфейс и справка — на русском, казахском и английском языках.
 
 ## Установка
 
-1. Загрузите файл `winMate-1.0.0.nvda-addon` со страницы выпусков (Releases).
+1. Загрузите файл `winMate-1.1.0.nvda-addon` со страницы выпусков (Releases).
 2. Откройте его клавишей Enter и подтвердите установку в NVDA.
 3. После перезапуска NVDA откройте меню NVDA, «Инструменты», WinMate.
 
@@ -44,3 +45,13 @@ python build_addon.py
 ```powershell
 python -B -m unittest tests.test_core tests.test_elevation tests.test_features tests.test_ui tests.test_package
 ```
+
+## Выпуск новой версии
+
+1. Измените версию в `addon/manifest.ini`, дополните `CHANGELOG.md` и справку.
+2. Соберите пакет. Имя файла должно остаться `winMate-<версия>.nvda-addon`.
+3. Создайте на GitHub выпуск с меткой `v<версия>` и приложите пакет. Дополнение само найдёт его и предложит пользователям.
+
+## Лицензия
+
+GNU General Public License версии 2, см. [LICENSE](LICENSE).

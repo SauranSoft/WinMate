@@ -235,6 +235,14 @@ msgid "Shows what WinMate has changed on this computer"
 msgstr "WinMate осы компьютерде не өзгерткенін көрсетеді"
 
 #: addon/globalPlugins/winMate/commands.py
+msgid "Check for WinMate updates"
+msgstr "WinMate жаңартуларын тексеру"
+
+#: addon/globalPlugins/winMate/commands.py
+msgid "Looks for a new version of WinMate on GitHub"
+msgstr "GitHub сайтынан WinMate жаңа нұсқасын іздейді"
+
+#: addon/globalPlugins/winMate/commands.py
 msgid "WinMate help"
 msgstr "WinMate анықтамасы"
 
@@ -563,8 +571,8 @@ msgid "The Windows image is damaged and cannot be repaired."
 msgstr "Windows кескіні бүлінген және қалпына келтіруге келмейді."
 
 #: addon/globalPlugins/winMate/features/integrity.py
-msgid "The Windows image has been repaired or was already healthy."
-msgstr "Windows кескіні қалпына келтірілді немесе бұрыннан дұрыс болған."
+msgid "The repair of the Windows image is finished. Run the full check to make sure that no damage is left."
+msgstr "Windows кескінін қалпына келтіру аяқталды. Бүліну қалмағанына көз жеткізу үшін толық тексеруді іске қосыңыз."
 
 #: addon/globalPlugins/winMate/features/integrity.py
 msgid "The check was stopped."
@@ -911,6 +919,14 @@ msgid "current user"
 msgstr "ағымдағы пайдаланушы"
 
 #: addon/globalPlugins/winMate/features/startup.py
+msgid "switched on"
+msgstr "қосулы"
+
+#: addon/globalPlugins/winMate/features/startup.py
+msgid "switched off"
+msgstr "өшірулі"
+
+#: addon/globalPlugins/winMate/features/startup.py
 msgid "{name}: startup could not be changed."
 msgstr "{name}: автоматты іске қосуды өзгерту мүмкін болмады."
 
@@ -949,6 +965,30 @@ msgstr "қайталанған"
 #: addon/globalPlugins/winMate/features/tweaks.py
 msgid "Power plan: {name}."
 msgstr "Қуат жоспары: {name}."
+
+#: addon/globalPlugins/winMate/features/updates.py
+msgid "The update was refused because the connection is not secure."
+msgstr "Жаңарту қабылданбады: қосылым қорғалмаған."
+
+#: addon/globalPlugins/winMate/features/updates.py
+msgid "The downloaded update is damaged."
+msgstr "Жүктелген жаңарту бүлінген."
+
+#: addon/globalPlugins/winMate/features/updates.py
+msgid "Downloading WinMate {version}"
+msgstr "WinMate {version} жүктелуде"
+
+#: addon/globalPlugins/winMate/features/updates.py
+msgid "GitHub did not answer. Try again later."
+msgstr "GitHub жауап бермеді. Кейінірек қайталаңыз."
+
+#: addon/globalPlugins/winMate/features/updates.py
+msgid "GitHub did not answer. Check the internet connection."
+msgstr "GitHub жауап бермеді. Интернет қосылымын тексеріңіз."
+
+#: addon/globalPlugins/winMate/features/updates.py
+msgid "The update could not be downloaded. Check the internet connection."
+msgstr "Жаңартуды жүктеу мүмкін болмады. Интернет қосылымын тексеріңіз."
 
 #: addon/globalPlugins/winMate/features/winget.py
 msgid "WinGet did not accept the command."
@@ -1362,6 +1402,14 @@ msgstr "Бір бағдарламаны орнатуға арналған уақ
 msgid "Keep a history of operations on this computer"
 msgstr "Осы компьютерде әрекеттер тарихын жүргізу"
 
+#: addon/globalPlugins/winMate/ui/preferences.py
+msgid "Look for a new version of WinMate on GitHub when NVDA starts"
+msgstr "NVDA іске қосылғанда GitHub сайтынан WinMate жаңа нұсқасын тексеру"
+
+#: addon/globalPlugins/winMate/ui/preferences.py
+msgid "Check for updates now"
+msgstr "Жаңартуларды қазір тексеру"
+
 #: addon/globalPlugins/winMate/ui/programs.py
 msgid "Install a program"
 msgstr "Бағдарлама орнату"
@@ -1735,12 +1783,20 @@ msgid "Restarting Explorer..."
 msgstr "Жетектеуші қайта іске қосылуда..."
 
 #: addon/globalPlugins/winMate/ui/system.py
-msgid "Switch on or off (Space)"
-msgstr "Қосу немесе өшіру (бос орын)"
+msgid "Switch off (Space)"
+msgstr "Өшіру (бос орын)"
 
 #: addon/globalPlugins/winMate/ui/system.py
 msgid "Command line"
 msgstr "Командалық жол"
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "Switch on (Space)"
+msgstr "Қосу (бос орын)"
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "Programs: {total}, switched on: {enabled}."
+msgstr "Бағдарламалар: {total}, қосулы: {enabled}."
 
 #: addon/globalPlugins/winMate/ui/system.py
 msgid "Start"
@@ -1847,10 +1903,6 @@ msgid "Ending {name}..."
 msgstr "Аяқталуда: {name}..."
 
 #: addon/globalPlugins/winMate/ui/system.py
-msgid "Programs: {total}, switched on: {enabled}."
-msgstr "Бағдарламалар: {total}, қосулы: {enabled}."
-
-#: addon/globalPlugins/winMate/ui/system.py
 msgid "Switching on {name}..."
 msgstr "Қосылуда: {name}..."
 
@@ -1865,3 +1917,43 @@ msgstr "Қызметтер: {count}."
 #: addon/globalPlugins/winMate/ui/system.py
 msgid "Up to {size} can be freed. Nothing has been deleted yet."
 msgstr "{size} дейін босатуға болады. Әзірге ештеңе жойылған жоқ."
+
+#: addon/globalPlugins/winMate/ui/update.py
+msgid "The update is installed. It starts working after NVDA restarts."
+msgstr "Жаңарту орнатылды. Ол NVDA қайта іске қосылғаннан кейін жұмыс істей бастайды."
+
+#: addon/globalPlugins/winMate/ui/update.py
+msgid "Checking for a new version of WinMate..."
+msgstr "WinMate жаңа нұсқасы тексерілуде..."
+
+#: addon/globalPlugins/winMate/ui/update.py
+msgid "WinMate update"
+msgstr "WinMate жаңартуы"
+
+#: addon/globalPlugins/winMate/ui/update.py
+msgid "What is new:"
+msgstr "Не жаңалық:"
+
+#: addon/globalPlugins/winMate/ui/update.py
+msgid "NVDA did not accept the update."
+msgstr "NVDA жаңартуды қабылдамады."
+
+#: addon/globalPlugins/winMate/ui/update.py
+msgid "WinMate {new} is available. You have version {old}."
+msgstr "WinMate {new} нұсқасы қолжетімді. Сізде {old} нұсқасы."
+
+#: addon/globalPlugins/winMate/ui/update.py
+msgid "Update"
+msgstr "Жаңарту"
+
+#: addon/globalPlugins/winMate/ui/update.py
+msgid "Skip this version"
+msgstr "Бұл нұсқаны өткізіп жіберу"
+
+#: addon/globalPlugins/winMate/ui/update.py
+msgid "Version {version} will not be offered again."
+msgstr "{version} нұсқасы енді ұсынылмайды."
+
+#: addon/globalPlugins/winMate/ui/update.py
+msgid "WinMate {version} is the latest version."
+msgstr "WinMate {version} — соңғы нұсқа."

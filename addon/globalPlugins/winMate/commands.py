@@ -110,6 +110,12 @@ def _flush_dns(app: App) -> None:
 	app.run_in_background(app.change("network", "flush_dns", "DNS", work), start=_("Clearing the DNS cache..."))
 
 
+def _check_updates(app: App) -> None:
+	from .ui.update import check_now
+
+	check_now(app)
+
+
 def _help(app: App) -> None:
 	import os
 
@@ -306,6 +312,15 @@ def build() -> list[Command]:
 			_("Shows what WinMate has changed on this computer"),
 			_text("history", lambda: _("History of operations"), lambda app, job: format_records(app.audit.recent())),
 			"log audit",
+		),
+		Command(
+			"core.updates",
+			"checkForUpdates",
+			"",
+			_("Check for WinMate updates"),
+			_("Looks for a new version of WinMate on GitHub"),
+			_check_updates,
+			"update github version",
 		),
 		Command("core.help", "openHelp", "", _("WinMate help"), _("Opens the user guide"), _help, "help readme"),
 	]

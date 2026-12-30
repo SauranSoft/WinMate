@@ -210,6 +210,7 @@ def collect() -> dict[str, bytes]:
 		if path.suffix == ".py":
 			compile(path.read_bytes(), str(path), "exec")
 		files[path.relative_to(ADDON).as_posix()] = path.read_bytes()
+	files["LICENSE.txt"] = (ROOT / "LICENSE").read_bytes()
 	for language in LANGUAGES:
 		folder = LOCALE / language
 		entries = read_po(folder / "LC_MESSAGES" / "nvda.po")

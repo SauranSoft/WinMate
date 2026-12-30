@@ -235,6 +235,14 @@ msgid "Shows what WinMate has changed on this computer"
 msgstr "Показывает, что WinMate изменил на этом компьютере"
 
 #: addon/globalPlugins/winMate/commands.py
+msgid "Check for WinMate updates"
+msgstr "Проверить обновления WinMate"
+
+#: addon/globalPlugins/winMate/commands.py
+msgid "Looks for a new version of WinMate on GitHub"
+msgstr "Ищет новую версию WinMate на GitHub"
+
+#: addon/globalPlugins/winMate/commands.py
 msgid "WinMate help"
 msgstr "Справка WinMate"
 
@@ -563,8 +571,8 @@ msgid "The Windows image is damaged and cannot be repaired."
 msgstr "Образ Windows повреждён, и восстановить его нельзя."
 
 #: addon/globalPlugins/winMate/features/integrity.py
-msgid "The Windows image has been repaired or was already healthy."
-msgstr "Образ Windows восстановлен или уже был исправен."
+msgid "The repair of the Windows image is finished. Run the full check to make sure that no damage is left."
+msgstr "Восстановление образа Windows завершено. Запустите полную проверку, чтобы убедиться, что повреждений не осталось."
 
 #: addon/globalPlugins/winMate/features/integrity.py
 msgid "The check was stopped."
@@ -911,6 +919,14 @@ msgid "current user"
 msgstr "текущий пользователь"
 
 #: addon/globalPlugins/winMate/features/startup.py
+msgid "switched on"
+msgstr "включено"
+
+#: addon/globalPlugins/winMate/features/startup.py
+msgid "switched off"
+msgstr "отключено"
+
+#: addon/globalPlugins/winMate/features/startup.py
 msgid "{name}: startup could not be changed."
 msgstr "{name}: автозапуск изменить не удалось."
 
@@ -949,6 +965,30 @@ msgstr "повтор"
 #: addon/globalPlugins/winMate/features/tweaks.py
 msgid "Power plan: {name}."
 msgstr "Схема электропитания: {name}."
+
+#: addon/globalPlugins/winMate/features/updates.py
+msgid "The update was refused because the connection is not secure."
+msgstr "Обновление отклонено: соединение не защищено."
+
+#: addon/globalPlugins/winMate/features/updates.py
+msgid "The downloaded update is damaged."
+msgstr "Загруженное обновление повреждено."
+
+#: addon/globalPlugins/winMate/features/updates.py
+msgid "Downloading WinMate {version}"
+msgstr "Загрузка WinMate {version}"
+
+#: addon/globalPlugins/winMate/features/updates.py
+msgid "GitHub did not answer. Try again later."
+msgstr "GitHub не ответил. Повторите позже."
+
+#: addon/globalPlugins/winMate/features/updates.py
+msgid "GitHub did not answer. Check the internet connection."
+msgstr "GitHub не ответил. Проверьте подключение к интернету."
+
+#: addon/globalPlugins/winMate/features/updates.py
+msgid "The update could not be downloaded. Check the internet connection."
+msgstr "Не удалось загрузить обновление. Проверьте подключение к интернету."
 
 #: addon/globalPlugins/winMate/features/winget.py
 msgid "WinGet did not accept the command."
@@ -1362,6 +1402,14 @@ msgstr "Предел времени для установки одной про�
 msgid "Keep a history of operations on this computer"
 msgstr "Вести историю операций на этом компьютере"
 
+#: addon/globalPlugins/winMate/ui/preferences.py
+msgid "Look for a new version of WinMate on GitHub when NVDA starts"
+msgstr "Проверять новую версию WinMate на GitHub при запуске NVDA"
+
+#: addon/globalPlugins/winMate/ui/preferences.py
+msgid "Check for updates now"
+msgstr "Проверить обновления сейчас"
+
 #: addon/globalPlugins/winMate/ui/programs.py
 msgid "Install a program"
 msgstr "Установка программы"
@@ -1735,12 +1783,20 @@ msgid "Restarting Explorer..."
 msgstr "Перезапуск Проводника..."
 
 #: addon/globalPlugins/winMate/ui/system.py
-msgid "Switch on or off (Space)"
-msgstr "Включить или отключить (пробел)"
+msgid "Switch off (Space)"
+msgstr "Выключить (пробел)"
 
 #: addon/globalPlugins/winMate/ui/system.py
 msgid "Command line"
 msgstr "Командная строка"
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "Switch on (Space)"
+msgstr "Включить (пробел)"
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "Programs: {total}, switched on: {enabled}."
+msgstr "Программ: {total}, включено: {enabled}."
 
 #: addon/globalPlugins/winMate/ui/system.py
 msgid "Start"
@@ -1847,10 +1903,6 @@ msgid "Ending {name}..."
 msgstr "Завершение: {name}..."
 
 #: addon/globalPlugins/winMate/ui/system.py
-msgid "Programs: {total}, switched on: {enabled}."
-msgstr "Программ: {total}, включено: {enabled}."
-
-#: addon/globalPlugins/winMate/ui/system.py
 msgid "Switching on {name}..."
 msgstr "Включение: {name}..."
 
@@ -1865,3 +1917,43 @@ msgstr "Служб: {count}."
 #: addon/globalPlugins/winMate/ui/system.py
 msgid "Up to {size} can be freed. Nothing has been deleted yet."
 msgstr "Можно освободить до {size}. Пока ничего не удалено."
+
+#: addon/globalPlugins/winMate/ui/update.py
+msgid "The update is installed. It starts working after NVDA restarts."
+msgstr "Обновление установлено. Оно начнёт работать после перезапуска NVDA."
+
+#: addon/globalPlugins/winMate/ui/update.py
+msgid "Checking for a new version of WinMate..."
+msgstr "Проверка новой версии WinMate..."
+
+#: addon/globalPlugins/winMate/ui/update.py
+msgid "WinMate update"
+msgstr "Обновление WinMate"
+
+#: addon/globalPlugins/winMate/ui/update.py
+msgid "What is new:"
+msgstr "Что нового:"
+
+#: addon/globalPlugins/winMate/ui/update.py
+msgid "NVDA did not accept the update."
+msgstr "NVDA не приняла обновление."
+
+#: addon/globalPlugins/winMate/ui/update.py
+msgid "WinMate {new} is available. You have version {old}."
+msgstr "Доступна версия WinMate {new}. У вас версия {old}."
+
+#: addon/globalPlugins/winMate/ui/update.py
+msgid "Update"
+msgstr "Обновить"
+
+#: addon/globalPlugins/winMate/ui/update.py
+msgid "Skip this version"
+msgstr "Пропустить эту версию"
+
+#: addon/globalPlugins/winMate/ui/update.py
+msgid "Version {version} will not be offered again."
+msgstr "Версия {version} больше не будет предлагаться."
+
+#: addon/globalPlugins/winMate/ui/update.py
+msgid "WinMate {version} is the latest version."
+msgstr "WinMate {version} — последняя версия."

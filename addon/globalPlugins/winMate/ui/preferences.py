@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
+
 from gui import guiHelper, nvdaControls
 from gui.settingsDialogs import SettingsPanel
 import wx
@@ -45,7 +47,15 @@ class WinMatePanel(SettingsPanel):
 			helper, _("Time limit for installing one program, seconds:"), 60, 3600, current.installTimeoutSec
 		)
 		self._audit = self._check(helper, _("Keep a history of operations on this computer"), current.enableAuditLog)
+		self._updates = self._check(
+			helper, _("Look for a new version of WinMate on GitHub when NVDA starts"), current.checkUpdates
+		)
+		check = helper.addItem(wx.Button(self, label=_("Check for updates now")))
+		check.Bind(wx.EVT_BUTTON, lambda _event: self.check_now())
 		assign_access_keys(self)
+
+	# Set by the add-on: the page itself does not know the running application.
+	check_now: Callable[[], None] = staticmethod(lambda: None)
 
 	def _check(self, helper: guiHelper.BoxSizerHelper, label: str, value: bool) -> wx.CheckBox:
 		box = helper.addItem(wx.CheckBox(self, label=label))
@@ -67,5 +77,7 @@ class WinMatePanel(SettingsPanel):
 				progressMode=settings.PROGRESS_MODES[self._mode.GetSelection()],
 				beepVolume=self._volume.GetValue(),
 				pulseIntervalSec=self._pulse.GetValue(),
+				checkUpdates=self._updates.GetValue(),
+				skippedVersion=settings.load().skippedVersion,
 			)
 		)

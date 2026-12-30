@@ -8,6 +8,7 @@ import globalVars
 
 def _make_plugin() -> type:
 	"""Create the real plugin class. On secure screens nothing of WinMate is even imported."""
+	import core
 	import gui
 	from gui.settingsDialogs import NVDASettingsDialog
 	from scriptHandler import script
@@ -18,6 +19,7 @@ def _make_plugin() -> type:
 	from .core.log import log
 	from .i18n import _
 	from .ui.preferences import WinMatePanel
+	from .ui.update import StartupCheck, check_now
 
 	table = commands.build()
 
@@ -27,14 +29,22 @@ def _make_plugin() -> type:
 		def __init__(self) -> None:
 			super().__init__()
 			self._app = App()
+			self._update_check = StartupCheck(self._app)
+			WinMatePanel.check_now = staticmethod(lambda: check_now(self._app))
+			core.postNvdaStartup.register(self._on_nvda_started)
 			NVDASettingsDialog.categoryClasses.append(WinMatePanel)
 			self._tools = gui.mainFrame.sysTrayIcon.toolsMenu
 			self._menu_item = self._tools.AppendSubMenu(
 				commands.build_menu(table, self.run_command), "&WinMate", _("Accessible control centre for Windows")
 			)
 
+		def _on_nvda_started(self) -> None:
+			self._update_check.start()
+
 		def terminate(self) -> None:
 			try:
+				core.postNvdaStartup.unregister(self._on_nvda_started)
+				self._update_check.stop()
 				self._app.close()
 				if WinMatePanel in NVDASettingsDialog.categoryClasses:
 					NVDASettingsDialog.categoryClasses.remove(WinMatePanel)

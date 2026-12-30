@@ -72,7 +72,9 @@ def interpret_dism(mode: str, code: int, output: str) -> tuple[bool, str]:
 	if "cannot be repaired" in text or "not repairable" in text:
 		return False, _("The Windows image is damaged and cannot be repaired.")
 	if mode == "RestoreHealth":
-		return True, _("The Windows image has been repaired or was already healthy.")
+		return True, _(
+			"The repair of the Windows image is finished. Run the full check to make sure that no damage is left."
+		)
 	return True, _("DISM finished. Read its answer in the report.")
 
 

@@ -101,13 +101,14 @@ class UpgradeDialog(QueueDialog):
 		self._unknown.Bind(wx.EVT_CHECKBOX, lambda _event: self.refresh())
 		self.add_skip_button()
 		self._update, _refresh = self.finish((_("Update selected"), self._on_update), (_("Refresh (F5)"), self.refresh))
-		self.list.SetFocus()
+		self._status.SetFocus()
 		self.refresh()
 
 	def may_select_all(self, item: Package) -> bool:
 		return not item.upgrade_protected and not item.truncated
 
 	def update_controls(self) -> None:
+		super().update_controls()
 		self._update.Enable(bool(self.items))
 
 	def refresh(self) -> None:
@@ -312,6 +313,7 @@ class BackupDialog(QueueDialog):
 		save.SetFocus()
 
 	def update_controls(self) -> None:
+		super().update_controls()
 		self._install.Enable(bool(self.items))
 
 	def _on_save(self) -> None:

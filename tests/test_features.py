@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
+import hashlib
+import io
 import json
 import os
 from pathlib import Path
@@ -9,6 +12,7 @@ import subprocess
 import tempfile
 import time
 import unittest
+import zipfile
 from unittest import mock
 
 from . import nvda
@@ -28,6 +32,7 @@ from globalPlugins.winMate.features import (  # noqa: E402
 	services,
 	startup,
 	tweaks,
+	updates,
 	winget,
 )
 
@@ -156,6 +161,70 @@ class WinGetTests(unittest.TestCase):
 			outcome = self.client(ProcessResult(1, "")).export(path, Job())
 			self.assertFalse(outcome.ok)
 			self.assertEqual(path.read_text(encoding="utf-8"), "precious")
+
+
+class UpdateTests(unittest.TestCase):
+	def data(self, version: str = "1.2.0", **changes) -> dict:
+		package = self.package()
+		asset = {
+			"name": f"winMate-{version}.nvda-addon",
+			"browser_download_url": f"https://github.com/SauranSoft/WinMate/releases/download/v{version}/winMate-{version}.nvda-addon",
+			"size": len(package),
+			"digest": "sha256:" + hashlib.sha256(package).hexdigest(),
+		}
+		return {"tag_name": f"v{version}", "body": "notes", "assets": [{**asset, **changes}]}
+
+	@staticmethod
+	def package(name: str = "winMate", version: str = "1.2.0") -> bytes:
+		stream = io.BytesIO()
+		with zipfile.ZipFile(stream, "w") as archive:
+			archive.writestr(zipfile.ZipInfo("manifest.ini"), f"name = {name}\nversion = {version}\n")
+		return stream.getvalue()
+
+	def test_only_newer_versions(self) -> None:
+		for current, found in (("1.1.0", True), ("1.2.0", False), ("1.10.0", False), ("strange", False)):
+			self.assertEqual(updates.parse_release(self.data(), current) is not None, found, current)
+
+	def test_suspicious_releases_are_ignored(self) -> None:
+		for changes in (
+			{"browser_download_url": "https://example.com/winMate-1.2.0.nvda-addon"},
+			{"digest": None},
+			{"size": 10**9},
+			{"name": "other.nvda-addon"},
+		):
+			with self.subTest(changes):
+				self.assertIsNone(updates.parse_release(self.data(**changes), "1.1.0"))
+		self.assertIsNone(updates.parse_release({**self.data(), "prerelease": True}, "1.1.0"))
+		self.assertIsNone(updates.parse_release([], "1.1.0"))
+
+	def test_no_network_is_a_plain_message(self) -> None:
+		with (
+			mock.patch.object(updates, "_open", side_effect=OSError("down")),
+			self.assertRaises(updates.ConnectionFailed),
+		):
+			updates.find_update("1.1.0", Job())
+
+	def test_download_is_verified(self) -> None:
+		release = updates.parse_release(self.data(), "1.1.0")
+		good = self.package()
+		with mock.patch.object(updates, "_open", lambda url: io.BytesIO(good)):
+			path = updates.download(release, Job())
+		self.assertEqual(path.read_bytes(), good)
+		path.unlink()
+		before = set(Path(tempfile.gettempdir()).glob("WinMate-*.nvda-addon"))
+		foreign = self.package("other")
+		for bad, wanted in (
+			(good[:-1] + b"x", release),
+			(good + b"x", release),
+			(good[:-5], release),
+			(foreign, replace(release, size=len(foreign), sha256=hashlib.sha256(foreign).hexdigest())),
+		):
+			with (
+				mock.patch.object(updates, "_open", lambda url, data=bad: io.BytesIO(data)),
+				self.assertRaises(WinMateError),
+			):
+				updates.download(wanted, Job())
+		self.assertEqual(set(Path(tempfile.gettempdir()).glob("WinMate-*.nvda-addon")), before)
 
 
 class CleanerTests(unittest.TestCase):

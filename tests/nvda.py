@@ -42,6 +42,17 @@ def _script(description="", category=None, gesture=None, gestures=None, speakOnD
 	return decorate
 
 
+class _Action:
+	def __init__(self) -> None:
+		self.handlers: list = []
+
+	def register(self, handler) -> None:
+		self.handlers.append(handler)
+
+	def unregister(self, handler) -> None:
+		self.handlers.remove(handler)
+
+
 class _Conf(dict):
 	"""Behaves like config.conf: defaults come from the specification."""
 
@@ -71,6 +82,13 @@ def install(*, secure: bool = False) -> None:
 	_module("languageHandler", getLanguage=lambda: "ru")
 	_module("ui", message=lambda text, *args, **kwargs: spoken.append(text))
 	_module("tones", beep=lambda *args, **kwargs: beeps.append((args, kwargs)))
+	_module("core", postNvdaStartup=_Action())
+	_module(
+		"addonHandler",
+		getCodeAddon=lambda: types.SimpleNamespace(
+			manifest={"version": "1.1.0"}, getDocFilePath=lambda: "", path=str(ADDON)
+		),
+	)
 	_module("api", copyToClip=lambda text, notify=False: True)
 	_install_gui()
 	package = types.ModuleType("globalPlugins")

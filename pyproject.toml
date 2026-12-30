@@ -1,0 +1,11 @@
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.format]
+indent-style = "tab"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "UP"]
+# W191: NVDA code uses tabs. E501: the formatter wraps lines where it can. E402: tests install stand-ins first.
+ignore = ["W191", "E101", "E501", "E402", "B023"]

@@ -1,0 +1,1867 @@
+# Kazakh translation of WinMate.
+msgid ""
+msgstr ""
+"Language: kk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: addon/globalPlugins/winMate/__init__.py
+msgid "Accessible control centre for Windows"
+msgstr "Windows жүйесін басқарудың қолжетімді орталығы"
+
+#: addon/globalPlugins/winMate/__init__.py
+msgid "Opens the command palette"
+msgstr "Командалар палитрасын ашады"
+
+#: addon/globalPlugins/winMate/__init__.py
+msgid "Says what WinMate is doing now"
+msgstr "WinMate қазір не істеп жатқанын айтады"
+
+#: addon/globalPlugins/winMate/app.py
+msgid "Unexpected error. The details are in the NVDA log."
+msgstr "Күтпеген қате. Толығырақ NVDA журналында."
+
+#: addon/globalPlugins/winMate/app.py
+msgid "Cancelled."
+msgstr "Бас тартылды."
+
+#: addon/globalPlugins/winMate/app.py
+msgid "{name}: cancelled."
+msgstr "{name}: бас тартылды."
+
+#: addon/globalPlugins/winMate/commands.py
+msgid "Programs"
+msgstr "Бағдарламалар"
+
+#: addon/globalPlugins/winMate/commands.py
+msgid "System"
+msgstr "Жүйе"
+
+#: addon/globalPlugins/winMate/commands.py
+msgid "Maintenance"
+msgstr "Қызмет көрсету"
+
+#: addon/globalPlugins/winMate/commands.py
+msgid "Services and sound"
+msgstr "Қызметтер мен дыбыс"
+
+#: addon/globalPlugins/winMate/commands.py
+msgid "Network"
+msgstr "Желі"
+
+#: addon/globalPlugins/winMate/commands.py
+msgid "Command palette..."
+msgstr "Командалар палитрасы..."
+
+#: addon/globalPlugins/winMate/commands.py
+msgid "Finds any WinMate command"
+msgstr "WinMate командасын іздеп табады"
+
+#: addon/globalPlugins/winMate/commands.py
+msgid "Repairing the WinGet source..."
+msgstr "WinGet көзі қалпына келтірілуде..."
+
+#: addon/globalPlugins/winMate/commands.py
+msgid "Restarting Windows audio..."
+msgstr "Windows дыбысы қайта іске қосылуда..."
+
+#: addon/globalPlugins/winMate/commands.py
+msgid "Clearing the DNS cache..."
+msgstr "DNS кэші тазартылуда..."
+
+#: addon/globalPlugins/winMate/commands.py
+msgid "The WinMate help was not found."
+msgstr "WinMate анықтамасы табылмады."
+
+#: addon/globalPlugins/winMate/commands.py
+msgid "Install a program..."
+msgstr "Бағдарлама орнату..."
+
+#: addon/globalPlugins/winMate/commands.py
+msgid "Finds a program in WinGet and installs it"
+msgstr "Бағдарламаны WinGet ішінен тауып, орнатады"
+
+#: addon/globalPlugins/winMate/commands.py
+msgid "Update programs..."
+msgstr "Бағдарламаларды жаңарту..."
+
+#: addon/globalPlugins/winMate/commands.py
+msgid "Shows available updates and installs the selected ones"
+msgstr "Қолжетімді жаңартуларды көрсетіп, таңдалғандарын орнатады"
+
+#: addon/globalPlugins/winMate/commands.py
+msgid "Remove a program..."
+msgstr "Бағдарламаны жою..."
+
+#: addon/globalPlugins/winMate/commands.py
+msgid "Removes an installed program"
+msgstr "Орнатылған бағдарламаны жояды"
+
+#: addon/globalPlugins/winMate/commands.py
+msgid "Freeze program versions..."
+msgstr "Бағдарлама нұсқаларын бекіту..."
+
+#: addon/globalPlugins/winMate/commands.py
+msgid "Protects chosen programs from updates"
+msgstr "Таңдалған бағдарламаларды жаңартудан қорғайды"
+
+#: addon/globalPlugins/winMate/commands.py
+msgid "Save and restore the list of programs..."
+msgstr "Бағдарламалар тізімін сақтау және қалпына келтіру..."
+
+#: addon/globalPlugins/winMate/commands.py
+msgid "Moves your set of programs to another computer"
+msgstr "Бағдарламалар жинағын басқа компьютерге көшіреді"
+
+#: addon/globalPlugins/winMate/commands.py
+msgid "Install or update WinGet..."
+msgstr "WinGet орнату немесе жаңарту..."
+
+#: addon/globalPlugins/winMate/commands.py
+msgid "Installs WinGet without the Microsoft Store"
+msgstr "WinGet құралын Microsoft Store дүкенінсіз орнатады"
+
+#: addon/globalPlugins/winMate/commands.py
+msgid "Repair WinGet source"
+msgstr "WinGet көзін қалпына келтіру"
+
+#: addon/globalPlugins/winMate/commands.py
+msgid "Resets the damaged list of programs"
+msgstr "Бүлінген бағдарламалар каталогын қалпына келтіреді"
+
+#: addon/globalPlugins/winMate/commands.py
+msgid "About this computer..."
+msgstr "Осы компьютер туралы..."
+
+#: addon/globalPlugins/winMate/commands.py
+msgid "Shows the Windows edition, processor, memory, disks and battery"
+msgstr "Windows редакциясын, процессорды, жадты, дискілерді және батареяны көрсетеді"
+
+#: addon/globalPlugins/winMate/commands.py
+msgid "Processes..."
+msgstr "Процестер..."
+
+#: addon/globalPlugins/winMate/commands.py
+msgid "Shows running programs and closes them"
+msgstr "Жұмыс істеп тұрған бағдарламаларды көрсетеді және жабады"
+
+#: addon/globalPlugins/winMate/commands.py
+msgid "Programs that start with Windows..."
+msgstr "Автоматты іске қосылатын бағдарламалар..."
+
+#: addon/globalPlugins/winMate/commands.py
+msgid "Switches automatic start on and off"
+msgstr "Автоматты іске қосуды қосады және өшіреді"
+
+#: addon/globalPlugins/winMate/commands.py
+msgid "Quick settings..."
+msgstr "Жылдам баптаулар..."
+
+#: addon/globalPlugins/winMate/commands.py
+msgid "File extensions, hidden files and the power plan"
+msgstr "Файл кеңейтімдері, жасырын файлдар және қуат жоспары"
+
+#: addon/globalPlugins/winMate/commands.py
+msgid "Check the PATH variable..."
+msgstr "PATH айнымалысын тексеру..."
+
+#: addon/globalPlugins/winMate/commands.py
+msgid "Finds missing and repeated folders, changes nothing"
+msgstr "Жоқ және қайталанатын қалталарды табады, ештеңе өзгертпейді"
+
+#: addon/globalPlugins/winMate/commands.py
+msgid "Clean up Windows..."
+msgstr "Windows жүйесін тазарту..."
+
+#: addon/globalPlugins/winMate/commands.py
+msgid "Counts unneeded files first, then deletes only what you select"
+msgstr "Алдымен қажетсіз файлдарды санайды, содан кейін тек таңдалғанын жояды"
+
+#: addon/globalPlugins/winMate/commands.py
+msgid "Check Windows system files..."
+msgstr "Windows жүйелік файлдарын тексеру..."
+
+#: addon/globalPlugins/winMate/commands.py
+msgid "Checks and repairs Windows with SFC and DISM"
+msgstr "Windows жүйесін SFC және DISM арқылы тексереді және қалпына келтіреді"
+
+#: addon/globalPlugins/winMate/commands.py
+msgid "Windows services..."
+msgstr "Windows қызметтері..."
+
+#: addon/globalPlugins/winMate/commands.py
+msgid "Starts, stops and configures services"
+msgstr "Қызметтерді іске қосады, тоқтатады және баптайды"
+
+#: addon/globalPlugins/winMate/commands.py
+msgid "Restart Windows audio"
+msgstr "Windows дыбысын қайта іске қосу"
+
+#: addon/globalPlugins/winMate/commands.py
+msgid "Brings the sound back when it has disappeared"
+msgstr "Жоғалған дыбысты қайтарады"
+
+#: addon/globalPlugins/winMate/commands.py
+msgid "Network check..."
+msgstr "Желіні тексеру..."
+
+#: addon/globalPlugins/winMate/commands.py
+msgid "Shows connections, addresses and the response time of the internet"
+msgstr "Қосылымдарды, мекенжайларды және интернеттің жауап беру уақытын көрсетеді"
+
+#: addon/globalPlugins/winMate/commands.py
+msgid "DNS servers..."
+msgstr "DNS серверлері..."
+
+#: addon/globalPlugins/winMate/commands.py
+msgid "Chooses a DNS service and resets the network"
+msgstr "DNS қызметін таңдайды және желіні қалпына келтіреді"
+
+#: addon/globalPlugins/winMate/commands.py
+msgid "Clear the DNS cache"
+msgstr "DNS кэшін тазарту"
+
+#: addon/globalPlugins/winMate/commands.py
+msgid "Helps when a site has moved and does not open"
+msgstr "Сайт көшіп, ашылмай тұрғанда көмектеседі"
+
+#: addon/globalPlugins/winMate/commands.py
+msgid "History of operations..."
+msgstr "Әрекеттер тарихы..."
+
+#: addon/globalPlugins/winMate/commands.py
+msgid "Shows what WinMate has changed on this computer"
+msgstr "WinMate осы компьютерде не өзгерткенін көрсетеді"
+
+#: addon/globalPlugins/winMate/commands.py
+msgid "WinMate help"
+msgstr "WinMate анықтамасы"
+
+#: addon/globalPlugins/winMate/commands.py
+msgid "Opens the user guide"
+msgstr "Пайдаланушы нұсқаулығын ашады"
+
+#: addon/globalPlugins/winMate/commands.py
+msgid "WinGet is not installed."
+msgstr "WinGet орнатылмаған."
+
+#: addon/globalPlugins/winMate/commands.py
+msgid "About this computer"
+msgstr "Осы компьютер туралы"
+
+#: addon/globalPlugins/winMate/commands.py
+msgid "PATH variable"
+msgstr "PATH айнымалысы"
+
+#: addon/globalPlugins/winMate/commands.py
+msgid "Network check"
+msgstr "Желіні тексеру"
+
+#: addon/globalPlugins/winMate/commands.py
+msgid "History of operations"
+msgstr "Әрекеттер тарихы"
+
+#: addon/globalPlugins/winMate/core/audit.py
+msgid "The WinMate history is empty."
+msgstr "WinMate тарихы бос."
+
+#: addon/globalPlugins/winMate/core/audit.py
+msgid "done"
+msgstr "орындалды"
+
+#: addon/globalPlugins/winMate/core/audit.py
+msgid "error"
+msgstr "қате"
+
+#: addon/globalPlugins/winMate/core/audit.py
+msgid "cancelled"
+msgstr "бас тартылды"
+
+#: addon/globalPlugins/winMate/core/audit.py
+msgid "skipped"
+msgstr "өткізіп жіберілді"
+
+#: addon/globalPlugins/winMate/core/audit.py
+msgid "A restart is required."
+msgstr "Қайта жүктеу қажет."
+
+#: addon/globalPlugins/winMate/core/audit.py
+msgid "Code: {code}."
+msgstr "Код: {code}."
+
+#: addon/globalPlugins/winMate/core/elevation.py
+msgid "WinMate does not work on Windows secure screens."
+msgstr "WinMate Windows жүйесінің қорғалған экрандарында жұмыс істемейді."
+
+#: addon/globalPlugins/winMate/core/elevation.py
+msgid "Waiting for your answer in the User Account Control prompt..."
+msgstr "Есептік жазбаларды бақылау терезесінде жауабыңыз күтілуде..."
+
+#: addon/globalPlugins/winMate/core/elevation.py
+msgid "Administrator rights granted. Working..."
+msgstr "Әкімші құқықтары берілді. Орындалуда..."
+
+#: addon/globalPlugins/winMate/core/elevation.py
+msgid "The administrator process ended without a report, or is still working. Check the result before repeating."
+msgstr "Әкімші процесі есепсіз аяқталды немесе әлі жұмыс істеп тұр. Қайталамас бұрын нәтижені тексеріңіз."
+
+#: addon/globalPlugins/winMate/core/elevation.py
+msgid "Windows could not start the operation as administrator."
+msgstr "Windows әрекетті әкімші атынан іске қоса алмады."
+
+#: addon/globalPlugins/winMate/core/elevation.py
+msgid "The administrator process did not start correctly."
+msgstr "Әкімші процесі дұрыс іске қосылмады."
+
+#: addon/globalPlugins/winMate/core/elevation.py
+msgid "PowerShell may be restricted on this computer by your organization."
+msgstr "Ұйымыңыз осы компьютерде PowerShell жұмысын шектеген болуы мүмкін."
+
+#: addon/globalPlugins/winMate/core/elevation.py
+msgid "Stopping safely. Please wait..."
+msgstr "Қауіпсіз тоқтатылуда. Күте тұрыңыз..."
+
+#: addon/globalPlugins/winMate/core/elevation.py
+msgid "Administrator rights were not granted. Nothing was changed."
+msgstr "Әкімші құқықтары берілмеді. Ештеңе өзгертілген жоқ."
+
+#: addon/globalPlugins/winMate/core/progress.py
+msgid "{seconds} s"
+msgstr "{seconds} с"
+
+#: addon/globalPlugins/winMate/core/progress.py
+msgid "WinMate is idle."
+msgstr "WinMate қазір ештеңе орындап жатқан жоқ."
+
+#: addon/globalPlugins/winMate/core/progress.py
+msgid "{hours} h {minutes} min"
+msgstr "{hours} сағ {minutes} мин"
+
+#: addon/globalPlugins/winMate/core/progress.py
+msgid "{minutes} min {seconds} s"
+msgstr "{minutes} мин {seconds} с"
+
+#: addon/globalPlugins/winMate/core/progress.py
+msgid "{index} of {total}: {message}"
+msgstr "{index}/{total}: {message}"
+
+#: addon/globalPlugins/winMate/core/progress.py
+msgid "{status} Elapsed: {time}."
+msgstr "{status} Өткен уақыт: {time}."
+
+#: addon/globalPlugins/winMate/core/security.py
+msgid "Windows did not report its system directory."
+msgstr "Windows өзінің жүйелік қалтасын хабарламады."
+
+#: addon/globalPlugins/winMate/core/security.py
+msgid "Enter the name or ID of a program."
+msgstr "Бағдарламаның атауын немесе идентификаторын енгізіңіз."
+
+#: addon/globalPlugins/winMate/core/security.py
+msgid "The query is too long: 128 characters at most."
+msgstr "Сұрау тым ұзын: ең көбі 128 таңба."
+
+#: addon/globalPlugins/winMate/core/security.py
+msgid "The query cannot start with a hyphen or a slash."
+msgstr "Сұрау дефистен немесе қиғаш сызықтан басталмауы керек."
+
+#: addon/globalPlugins/winMate/core/security.py
+msgid "The query contains characters that are not allowed."
+msgstr "Сұрауда рұқсат етілмеген таңбалар бар."
+
+#: addon/globalPlugins/winMate/core/security.py
+msgid "Only files with the .json extension are supported."
+msgstr "Тек .json кеңейтімі бар файлдарға қолдау көрсетіледі."
+
+#: addon/globalPlugins/winMate/core/security.py
+msgid "A command argument contains characters that are not allowed."
+msgstr "Команда аргументінде рұқсат етілмеген таңбалар бар."
+
+#: addon/globalPlugins/winMate/core/security.py
+msgid "Symbolic links are not accepted here."
+msgstr "Мұнда символдық сілтемелер қабылданбайды."
+
+#: addon/globalPlugins/winMate/core/security.py
+msgid "The file is empty or larger than 2 MB."
+msgstr "Файл бос немесе 2 МБ-тан үлкен."
+
+#: addon/globalPlugins/winMate/core/security.py
+msgid "Windows component {name} was not found."
+msgstr "Windows құрамдасы {name} табылмады."
+
+#: addon/globalPlugins/winMate/core/security.py
+msgid "Invalid package ID: {id}"
+msgstr "Бума идентификаторы жарамсыз: {id}"
+
+#: addon/globalPlugins/winMate/core/security.py
+msgid "Invalid identifier: {id}"
+msgstr "Идентификатор жарамсыз: {id}"
+
+#: addon/globalPlugins/winMate/core/security.py
+msgid "Invalid service name: {name}"
+msgstr "Қызмет атауы жарамсыз: {name}"
+
+#: addon/globalPlugins/winMate/core/security.py
+msgid "Invalid IP address: {address}"
+msgstr "IP мекенжайы жарамсыз: {address}"
+
+#: addon/globalPlugins/winMate/core/security.py
+msgid "File not found: {path}"
+msgstr "Файл табылмады: {path}"
+
+#: addon/globalPlugins/winMate/core/security.py
+msgid "Folder not found: {path}"
+msgstr "Қалта табылмады: {path}"
+
+#: addon/globalPlugins/winMate/core/tasks.py
+msgid "WinMate is shutting down."
+msgstr "WinMate жұмысын аяқтауда."
+
+#: addon/globalPlugins/winMate/core/tasks.py
+msgid "Another WinMate operation is still running. Wait for it to finish or cancel it."
+msgstr "WinMate басқа әрекетті әлі орындауда. Аяқталуын күтіңіз немесе одан бас тартыңыз."
+
+#: addon/globalPlugins/winMate/core/text.py
+msgid "{value} GB"
+msgstr "{value} ГБ"
+
+#: addon/globalPlugins/winMate/core/text.py
+msgid "{value} KB"
+msgstr "{value} КБ"
+
+#: addon/globalPlugins/winMate/core/text.py
+msgid "{value} MB"
+msgstr "{value} МБ"
+
+#: addon/globalPlugins/winMate/features/cleaner.py
+msgid "Temporary files of the current user"
+msgstr "Ағымдағы пайдаланушының уақытша файлдары"
+
+#: addon/globalPlugins/winMate/features/cleaner.py
+msgid "Download cache of WinGet and pip"
+msgstr "WinGet және pip жүктеулерінің кэші"
+
+#: addon/globalPlugins/winMate/features/cleaner.py
+msgid "Recycle Bin"
+msgstr "Себет"
+
+#: addon/globalPlugins/winMate/features/cleaner.py
+msgid "Temporary files of Windows"
+msgstr "Windows уақытша файлдары"
+
+#: addon/globalPlugins/winMate/features/cleaner.py
+msgid "Downloaded Windows updates"
+msgstr "Жүктелген Windows жаңартулары"
+
+#: addon/globalPlugins/winMate/features/cleaner.py
+msgid "Freed: {size}. Files deleted: {count}."
+msgstr "Босатылды: {size}. Жойылған файлдар: {count}."
+
+#: addon/globalPlugins/winMate/features/cleaner.py
+msgid "needs administrator rights"
+msgstr "әкімші құқықтары қажет"
+
+#: addon/globalPlugins/winMate/features/cleaner.py
+msgid "some folders could not be read"
+msgstr "кейбір қалталарды оқу мүмкін болмады"
+
+#: addon/globalPlugins/winMate/features/cleaner.py
+msgid "System folders were not cleaned."
+msgstr "Жүйелік қалталар тазартылған жоқ."
+
+#: addon/globalPlugins/winMate/features/cleaner.py
+msgid "items: {count}"
+msgstr "элементтер: {count}"
+
+#: addon/globalPlugins/winMate/features/cleaner.py
+msgid "Counting: {name}..."
+msgstr "Саналуда: {name}..."
+
+#: addon/globalPlugins/winMate/features/cleaner.py
+msgid "Cleaning: {name}..."
+msgstr "Тазартылуда: {name}..."
+
+#: addon/globalPlugins/winMate/features/cleaner.py
+msgid "Left in place because they are in use: {count}. This is normal."
+msgstr "Файлдар қолданыста болғандықтан қалдырылды: {count}. Бұл қалыпты жағдай."
+
+#: addon/globalPlugins/winMate/features/cleaner.py
+msgid "Cleanup stopped."
+msgstr "Тазарту тоқтатылды."
+
+#: addon/globalPlugins/winMate/features/integrity.py
+msgid "SFC could not finish the check."
+msgstr "SFC тексеруді аяқтай алмады."
+
+#: addon/globalPlugins/winMate/features/integrity.py
+msgid "DISM finished. Read its answer in the report."
+msgstr "DISM жұмысын аяқтады. Жауабын есептен оқыңыз."
+
+#: addon/globalPlugins/winMate/features/integrity.py
+msgid "Quick check of the Windows image (DISM)"
+msgstr "Windows кескінін жылдам тексеру (DISM)"
+
+#: addon/globalPlugins/winMate/features/integrity.py
+msgid "Takes a few seconds. Shows whether damage has already been recorded. Changes nothing."
+msgstr "Бірнеше секунд алады. Бүлінулер бұрын тіркелгенін көрсетеді. Ештеңе өзгертпейді."
+
+#: addon/globalPlugins/winMate/features/integrity.py
+msgid "Full check of the Windows image (DISM)"
+msgstr "Windows кескінін толық тексеру (DISM)"
+
+#: addon/globalPlugins/winMate/features/integrity.py
+msgid "Takes several minutes. Looks for damage. Changes nothing."
+msgstr "Бірнеше минут алады. Бүлінулерді іздейді. Ештеңе өзгертпейді."
+
+#: addon/globalPlugins/winMate/features/integrity.py
+msgid "Repair the Windows image (DISM)"
+msgstr "Windows кескінін қалпына келтіру (DISM)"
+
+#: addon/globalPlugins/winMate/features/integrity.py
+msgid "Takes 10 to 40 minutes. Downloads healthy files from Windows Update. Run it before SFC."
+msgstr "10-нан 40 минутқа дейін созылады. Дұрыс файлдарды Windows жаңарту орталығынан жүктейді. SFC алдында іске қосыңыз."
+
+#: addon/globalPlugins/winMate/features/integrity.py
+msgid "Check and repair system files (SFC)"
+msgstr "Жүйелік файлдарды тексеру және қалпына келтіру (SFC)"
+
+#: addon/globalPlugins/winMate/features/integrity.py
+msgid "Takes 5 to 20 minutes. Replaces damaged system files with healthy copies."
+msgstr "5-тен 20 минутқа дейін созылады. Бүлінген жүйелік файлдарды дұрыс көшірмелермен ауыстырады."
+
+#: addon/globalPlugins/winMate/features/integrity.py
+msgid "SFC found damaged files and could not repair some of them. Repair the Windows image, then run SFC again."
+msgstr "SFC бүлінген файлдарды тапты, бірақ кейбірін қалпына келтіре алмады. Windows кескінін қалпына келтіріп, SFC құралын қайта іске қосыңыз."
+
+#: addon/globalPlugins/winMate/features/integrity.py
+msgid "SFC found damaged files and repaired them."
+msgstr "SFC бүлінген файлдарды тауып, қалпына келтірді."
+
+#: addon/globalPlugins/winMate/features/integrity.py
+msgid "SFC found no damaged system files."
+msgstr "SFC бүлінген жүйелік файлдарды таппады."
+
+#: addon/globalPlugins/winMate/features/integrity.py
+msgid "SFC finished. Read its answer in the report."
+msgstr "SFC жұмысын аяқтады. Жауабын есептен оқыңыз."
+
+#: addon/globalPlugins/winMate/features/integrity.py
+msgid "DISM ended with an error."
+msgstr "DISM қатемен аяқталды."
+
+#: addon/globalPlugins/winMate/features/integrity.py
+msgid "The Windows image is healthy."
+msgstr "Windows кескіні дұрыс."
+
+#: addon/globalPlugins/winMate/features/integrity.py
+msgid "The Windows image is damaged but can be repaired. Run the repair."
+msgstr "Windows кескіні бүлінген, бірақ қалпына келтіруге болады. Қалпына келтіруді іске қосыңыз."
+
+#: addon/globalPlugins/winMate/features/integrity.py
+msgid "The Windows image is damaged and cannot be repaired."
+msgstr "Windows кескіні бүлінген және қалпына келтіруге келмейді."
+
+#: addon/globalPlugins/winMate/features/integrity.py
+msgid "The Windows image has been repaired or was already healthy."
+msgstr "Windows кескіні қалпына келтірілді немесе бұрыннан дұрыс болған."
+
+#: addon/globalPlugins/winMate/features/integrity.py
+msgid "The check was stopped."
+msgstr "Тексеру тоқтатылды."
+
+#: addon/globalPlugins/winMate/features/integrity.py
+msgid "The check could not be completed."
+msgstr "Тексеруді аяқтау мүмкін болмады."
+
+#: addon/globalPlugins/winMate/features/network.py
+msgid "no answer"
+msgstr "жауап жоқ"
+
+#: addon/globalPlugins/winMate/features/network.py
+msgid "Checking the internet..."
+msgstr "Интернет тексерілуде..."
+
+#: addon/globalPlugins/winMate/features/network.py
+msgid "Windows allows only an administrator to clear the DNS cache."
+msgstr "Windows DNS кэшін тазартуға тек әкімшіге рұқсат береді."
+
+#: addon/globalPlugins/winMate/features/network.py
+msgid "The DNS cache was not cleared."
+msgstr "DNS кэші тазартылған жоқ."
+
+#: addon/globalPlugins/winMate/features/network.py
+msgid "The network was not reset completely."
+msgstr "Желі толық қалпына келтірілген жоқ."
+
+#: addon/globalPlugins/winMate/features/network.py
+msgid "Automatic, from the router (DHCP)"
+msgstr "Автоматты, роутерден (DHCP)"
+
+#: addon/globalPlugins/winMate/features/network.py
+msgid "Quad9, blocks malicious sites"
+msgstr "Quad9, зиянды сайттарды бұғаттайды"
+
+#: addon/globalPlugins/winMate/features/network.py
+msgid "AdGuard, blocks ads and trackers"
+msgstr "AdGuard, жарнама мен трекерлерді бұғаттайды"
+
+#: addon/globalPlugins/winMate/features/network.py
+msgid "Windows did not return the list of network adapters."
+msgstr "Windows желілік адаптерлер тізімін бермеді."
+
+#: addon/globalPlugins/winMate/features/network.py
+msgid "{time} ms"
+msgstr "{time} мс"
+
+#: addon/globalPlugins/winMate/features/network.py
+msgid "Checking the router..."
+msgstr "Роутер тексерілуде..."
+
+#: addon/globalPlugins/winMate/features/network.py
+msgid "There is no connection to a router."
+msgstr "Роутерге қосылым жоқ."
+
+#: addon/globalPlugins/winMate/features/network.py
+msgid "The DNS cache has been cleared."
+msgstr "DNS кэші тазартылды."
+
+#: addon/globalPlugins/winMate/features/network.py
+msgid "The network was not reset."
+msgstr "Желі қалпына келтірілген жоқ."
+
+#: addon/globalPlugins/winMate/features/network.py
+msgid "Winsock code: {winsock}. TCP/IP code: {ip}."
+msgstr "Winsock коды: {winsock}. TCP/IP коды: {ip}."
+
+#: addon/globalPlugins/winMate/features/network.py
+msgid "The network has been reset. Restart Windows to finish."
+msgstr "Желі қалпына келтірілді. Аяқтау үшін Windows жүйесін қайта жүктеңіз."
+
+#: addon/globalPlugins/winMate/features/network.py
+msgid "Internet {address}: {latency}"
+msgstr "Интернет {address}: {latency}"
+
+#: addon/globalPlugins/winMate/features/network.py
+msgid "set by hand"
+msgstr "қолмен орнатылған"
+
+#: addon/globalPlugins/winMate/features/network.py
+msgid "from the router"
+msgstr "роутерден"
+
+#: addon/globalPlugins/winMate/features/network.py
+msgid "{adapter}: DNS was not changed."
+msgstr "{adapter}: DNS өзгертілген жоқ."
+
+#: addon/globalPlugins/winMate/features/network.py
+msgid "answers: {good} of {total}"
+msgstr "жауаптар: {good}/{total}"
+
+#: addon/globalPlugins/winMate/features/network.py
+msgid "Router {address}: {latency}"
+msgstr "Роутер {address}: {latency}"
+
+#: addon/globalPlugins/winMate/features/network.py
+msgid "Not connected: {list}"
+msgstr "Қосылмаған: {list}"
+
+#: addon/globalPlugins/winMate/features/network.py
+msgid "{adapter}: DNS is now {profile}."
+msgstr "{adapter}: енді DNS {profile}."
+
+#: addon/globalPlugins/winMate/features/network.py
+msgid "Link speed: {speed} Mbit/s"
+msgstr "Қосылым жылдамдығы: {speed} Мбит/с"
+
+#: addon/globalPlugins/winMate/features/network.py
+msgid "Addresses: {list}"
+msgstr "Мекенжайлар: {list}"
+
+#: addon/globalPlugins/winMate/features/network.py
+msgid "Router: {list}"
+msgstr "Роутер: {list}"
+
+#: addon/globalPlugins/winMate/features/network.py
+msgid "DNS servers ({origin}): {list}"
+msgstr "DNS серверлері ({origin}): {list}"
+
+#: addon/globalPlugins/winMate/features/network.py
+msgid "DNS servers now: {list}"
+msgstr "Қазіргі DNS серверлері: {list}"
+
+#: addon/globalPlugins/winMate/features/network.py
+msgid "none"
+msgstr "жоқ"
+
+#: addon/globalPlugins/winMate/features/passport.py
+msgid "Power: mains, no battery"
+msgstr "Қуат: желіден, батарея жоқ"
+
+#: addon/globalPlugins/winMate/features/passport.py
+msgid "plugged in"
+msgstr "желіден"
+
+#: addon/globalPlugins/winMate/features/passport.py
+msgid "on battery"
+msgstr "батареядан"
+
+#: addon/globalPlugins/winMate/features/passport.py
+msgid "Battery: {percent}%, {source}"
+msgstr "Батарея: {percent}%, {source}"
+
+#: addon/globalPlugins/winMate/features/passport.py
+msgid "System: {name}, version {version}"
+msgstr "Жүйе: {name}, нұсқасы {version}"
+
+#: addon/globalPlugins/winMate/features/passport.py
+msgid "Edition: {edition}"
+msgstr "Редакция: {edition}"
+
+#: addon/globalPlugins/winMate/features/passport.py
+msgid "Build: {build}, architecture {architecture}"
+msgstr "Жинақ: {build}, архитектура {architecture}"
+
+#: addon/globalPlugins/winMate/features/passport.py
+msgid "Processor: {name}, logical processors: {count}"
+msgstr "Процессор: {name}, логикалық процессорлар: {count}"
+
+#: addon/globalPlugins/winMate/features/passport.py
+msgid "Memory: {free} free of {total}"
+msgstr "Жад: {total} ішінен {free} бос"
+
+#: addon/globalPlugins/winMate/features/passport.py
+msgid "Running for: {time}"
+msgstr "Қайта жүктеусіз жұмыс уақыты: {time}"
+
+#: addon/globalPlugins/winMate/features/passport.py
+msgid "Disk {letter}: {free} free of {total}"
+msgstr "{letter} дискісі: {total} ішінен {free} бос"
+
+#: addon/globalPlugins/winMate/features/passport.py
+msgid "Computer: {maker} {model}"
+msgstr "Компьютер: {maker} {model}"
+
+#: addon/globalPlugins/winMate/features/passport.py
+msgid "virtual machine"
+msgstr "виртуалды машина"
+
+#: addon/globalPlugins/winMate/features/passport.py
+msgid "Power plan: {name}"
+msgstr "Қуат жоспары: {name}"
+
+#: addon/globalPlugins/winMate/features/passport.py
+msgid "NVDA: {version}, {bits}-bit"
+msgstr "NVDA: {version}, {bits} биттік"
+
+#: addon/globalPlugins/winMate/features/processes.py
+msgid "Explorer did not start. Press Ctrl+Shift+Esc and run explorer.exe."
+msgstr "Жетектеуші іске қосылмады. Ctrl+Shift+Esc басып, explorer.exe файлын іске қосыңыз."
+
+#: addon/globalPlugins/winMate/features/processes.py
+msgid "Windows did not return the list of processes."
+msgstr "Windows процестер тізімін бермеді."
+
+#: addon/globalPlugins/winMate/features/processes.py
+msgid "The task could not be ended."
+msgstr "Тапсырманы аяқтау мүмкін болмады."
+
+#: addon/globalPlugins/winMate/features/processes.py
+msgid "background"
+msgstr "фондық"
+
+#: addon/globalPlugins/winMate/features/processes.py
+msgid "protected"
+msgstr "қорғалған"
+
+#: addon/globalPlugins/winMate/features/processes.py
+msgid "{name} has not closed yet. It may be asking to save your work."
+msgstr "{name} әлі жабылған жоқ. Жұмысты сақтауды сұрап тұрған болуы мүмкін."
+
+#: addon/globalPlugins/winMate/features/processes.py
+msgid "{name}: task ended."
+msgstr "{name}: тапсырма аяқталды."
+
+#: addon/globalPlugins/winMate/features/processes.py
+msgid "Windows did not allow Explorer to be restarted."
+msgstr "Windows Жетектеушіні қайта іске қосуға рұқсат бермеді."
+
+#: addon/globalPlugins/winMate/features/processes.py
+msgid "Explorer has been restarted."
+msgstr "Жетектеуші қайта іске қосылды."
+
+#: addon/globalPlugins/winMate/features/processes.py
+msgid "{name} has no open windows. End the task instead."
+msgstr "{name}: ашық терезелер жоқ. Оның орнына тапсырманы аяқтаңыз."
+
+#: addon/globalPlugins/winMate/features/processes.py
+msgid "{name} is protected: Windows or your screen reader needs it."
+msgstr "{name} қорғалған: ол Windows жүйесіне немесе экраннан оқу бағдарламасына қажет."
+
+#: addon/globalPlugins/winMate/features/processes.py
+msgid "{name}: some processes could not be ended: {count}."
+msgstr "{name}: аяқталмаған процестер: {count}."
+
+#: addon/globalPlugins/winMate/features/processes.py
+msgid "processes: {count}"
+msgstr "процестер: {count}"
+
+#: addon/globalPlugins/winMate/features/processes.py
+msgid "{name}: windows closed."
+msgstr "{name}: терезелер жабылды."
+
+#: addon/globalPlugins/winMate/features/services.py
+msgid "unknown"
+msgstr "белгісіз"
+
+#: addon/globalPlugins/winMate/features/services.py
+msgid "The Windows audio services are not running. Restart the computer."
+msgstr "Windows дыбыс қызметтері жұмыс істемей тұр. Компьютерді қайта жүктеңіз."
+
+#: addon/globalPlugins/winMate/features/services.py
+msgid "Windows did not return the list of services."
+msgstr "Windows қызметтер тізімін бермеді."
+
+#: addon/globalPlugins/winMate/features/services.py
+msgid "{name}: {state}."
+msgstr "{name}: {state}."
+
+#: addon/globalPlugins/winMate/features/services.py
+msgid "{name}: start type is {type}."
+msgstr "{name}: іске қосу түрі: {type}."
+
+#: addon/globalPlugins/winMate/features/services.py
+msgid "The audio services are running, but the restart was not complete."
+msgstr "Дыбыс қызметтері жұмыс істеп тұр, бірақ қайта іске қосу толық аяқталмады."
+
+#: addon/globalPlugins/winMate/features/services.py
+msgid "stopped"
+msgstr "тоқтатылған"
+
+#: addon/globalPlugins/winMate/features/services.py
+msgid "starting"
+msgstr "іске қосылуда"
+
+#: addon/globalPlugins/winMate/features/services.py
+msgid "stopping"
+msgstr "тоқтатылуда"
+
+#: addon/globalPlugins/winMate/features/services.py
+msgid "running"
+msgstr "жұмыс істеп тұр"
+
+#: addon/globalPlugins/winMate/features/services.py
+msgid "resuming"
+msgstr "жалғастырылуда"
+
+#: addon/globalPlugins/winMate/features/services.py
+msgid "pausing"
+msgstr "кідіртілуде"
+
+#: addon/globalPlugins/winMate/features/services.py
+msgid "paused"
+msgstr "кідіртілген"
+
+#: addon/globalPlugins/winMate/features/services.py
+msgid "automatic"
+msgstr "автоматты"
+
+#: addon/globalPlugins/winMate/features/services.py
+msgid "automatic, delayed"
+msgstr "автоматты, кейінге қалдырылған"
+
+#: addon/globalPlugins/winMate/features/services.py
+msgid "manual"
+msgstr "қолмен"
+
+#: addon/globalPlugins/winMate/features/services.py
+msgid "disabled"
+msgstr "өшірілген"
+
+#: addon/globalPlugins/winMate/features/services.py
+msgid "The service state was not changed."
+msgstr "Қызмет күйі өзгерген жоқ."
+
+#: addon/globalPlugins/winMate/features/services.py
+msgid "Windows audio has been restarted."
+msgstr "Windows дыбысы қайта іске қосылды."
+
+#: addon/globalPlugins/winMate/features/services.py
+msgid "{name} is protected: stopping it could break Windows, sound or the network."
+msgstr "{name} қорғалған: оны тоқтату Windows, дыбыс немесе желі жұмысын бұзуы мүмкін."
+
+#: addon/globalPlugins/winMate/features/services.py
+msgid "{name} is protected: its start type cannot be changed here."
+msgstr "{name} қорғалған: оның іске қосу түрін мұнда өзгертуге болмайды."
+
+#: addon/globalPlugins/winMate/features/startup.py
+msgid "{name} will start with Windows."
+msgstr "{name}: автоматты іске қосу қосылды."
+
+#: addon/globalPlugins/winMate/features/startup.py
+msgid "{name} will no longer start with Windows."
+msgstr "{name}: автоматты іске қосу өшірілді."
+
+#: addon/globalPlugins/winMate/features/startup.py
+msgid "all users"
+msgstr "барлық пайдаланушылар"
+
+#: addon/globalPlugins/winMate/features/startup.py
+msgid "current user"
+msgstr "ағымдағы пайдаланушы"
+
+#: addon/globalPlugins/winMate/features/startup.py
+msgid "{name}: startup could not be changed."
+msgstr "{name}: автоматты іске қосуды өзгерту мүмкін болмады."
+
+#: addon/globalPlugins/winMate/features/tweaks.py
+msgid "Explorer options saved. Press F5 in open folders to see the change."
+msgstr "Жетектеуші параметрлері сақталды. Өзгерісті көру үшін ашық қалталарда F5 басыңыз."
+
+#: addon/globalPlugins/winMate/features/tweaks.py
+msgid "The power plan could not be changed."
+msgstr "Қуат жоспарын өзгерту мүмкін болмады."
+
+#: addon/globalPlugins/winMate/features/tweaks.py
+msgid "This report changes nothing."
+msgstr "Бұл есеп ештеңе өзгертпейді."
+
+#: addon/globalPlugins/winMate/features/tweaks.py
+msgid "The PATH variable could not be read."
+msgstr "PATH айнымалысын оқу мүмкін болмады."
+
+#: addon/globalPlugins/winMate/features/tweaks.py
+msgid "Explorer options could not be saved."
+msgstr "Жетектеуші параметрлерін сақтау мүмкін болмады."
+
+#: addon/globalPlugins/winMate/features/tweaks.py
+msgid "Folders in PATH: {total}. Missing: {missing}. Repeated: {repeated}."
+msgstr "PATH ішіндегі қалталар: {total}. Жоқ: {missing}. Қайталанады: {repeated}."
+
+#: addon/globalPlugins/winMate/features/tweaks.py
+msgid "folder not found"
+msgstr "қалта табылмады"
+
+#: addon/globalPlugins/winMate/features/tweaks.py
+msgid "repeated"
+msgstr "қайталанған"
+
+#: addon/globalPlugins/winMate/features/tweaks.py
+msgid "Power plan: {name}."
+msgstr "Қуат жоспары: {name}."
+
+#: addon/globalPlugins/winMate/features/winget.py
+msgid "WinGet did not accept the command."
+msgstr "WinGet команданы қабылдамады."
+
+#: addon/globalPlugins/winMate/features/winget.py
+msgid "The installer could not be downloaded. Check the internet connection."
+msgstr "Орнатқышты жүктеу мүмкін болмады. Интернет қосылымын тексеріңіз."
+
+#: addon/globalPlugins/winMate/features/winget.py
+msgid "The WinGet source is damaged. Use the command Repair WinGet source."
+msgstr "WinGet көзі бүлінген. «WinGet көзін қалпына келтіру» командасын пайдаланыңыз."
+
+#: addon/globalPlugins/winMate/features/winget.py
+msgid "There is no installer for this version or architecture of Windows."
+msgstr "Windows жүйесінің осы нұсқасына немесе архитектурасына арналған орнатқыш жоқ."
+
+#: addon/globalPlugins/winMate/features/winget.py
+msgid "The installer does not match its checksum, so it was blocked for your safety. Try again later."
+msgstr "Орнатқыш бақылау қосындысына сәйкес келмеді, сондықтан қауіпсіздік үшін бұғатталды. Кейінірек қайталаңыз."
+
+#: addon/globalPlugins/winMate/features/winget.py
+msgid "The program was not found."
+msgstr "Бағдарлама табылмады."
+
+#: addon/globalPlugins/winMate/features/winget.py
+msgid "Administrator rights are required."
+msgstr "Әкімші құқықтары қажет."
+
+#: addon/globalPlugins/winMate/features/winget.py
+msgid "No update is available."
+msgstr "Жаңарту жоқ."
+
+#: addon/globalPlugins/winMate/features/winget.py
+msgid "Some updates failed."
+msgstr "Кейбір жаңартулар орнатылмады."
+
+#: addon/globalPlugins/winMate/features/winget.py
+msgid "The installer reported an error."
+msgstr "Орнатқыш қате туралы хабарлады."
+
+#: addon/globalPlugins/winMate/features/winget.py
+msgid "The installed version is the same or newer."
+msgstr "Дәл осындай немесе жаңарақ нұсқа орнатылған."
+
+#: addon/globalPlugins/winMate/features/winget.py
+msgid "This installer cannot run as administrator. Start NVDA normally and try again."
+msgstr "Бұл орнатқышты әкімші атынан іске қосуға болмайды. NVDA бағдарламасын әдеттегідей іске қосып, қайталаңыз."
+
+#: addon/globalPlugins/winMate/features/winget.py
+msgid "The program is already installed."
+msgstr "Бағдарлама бұрыннан орнатылған."
+
+#: addon/globalPlugins/winMate/features/winget.py
+msgid "The version is frozen. Unfreeze it first."
+msgstr "Нұсқа бекітілген. Алдымен бекітуді алып тастаңыз."
+
+#: addon/globalPlugins/winMate/features/winget.py
+msgid "The program is running. Close it and try again."
+msgstr "Бағдарлама іске қосулы. Оны жауып, қайталаңыз."
+
+#: addon/globalPlugins/winMate/features/winget.py
+msgid "Another installation is in progress. Try again later."
+msgstr "Басқа орнату жүріп жатыр. Кейінірек қайталаңыз."
+
+#: addon/globalPlugins/winMate/features/winget.py
+msgid "Some files are in use. Close the program and try again."
+msgstr "Кейбір файлдар қолданыста. Бағдарламаны жауып, қайталаңыз."
+
+#: addon/globalPlugins/winMate/features/winget.py
+msgid "Windows must be restarted before this installation."
+msgstr "Бұл орнатудың алдында Windows жүйесін қайта жүктеу керек."
+
+#: addon/globalPlugins/winMate/features/winget.py
+msgid "The installation was cancelled in the installer."
+msgstr "Орнату орнатқыш терезесінде тоқтатылды."
+
+#: addon/globalPlugins/winMate/features/winget.py
+msgid "Another version of this program is already installed."
+msgstr "Бұл бағдарламаның басқа нұсқасы бұрыннан орнатылған."
+
+#: addon/globalPlugins/winMate/features/winget.py
+msgid "Your organization does not allow this installation."
+msgstr "Ұйымыңыз бұл орнатуға рұқсат бермейді."
+
+#: addon/globalPlugins/winMate/features/winget.py
+msgid "Access denied."
+msgstr "Қол жеткізуге тыйым салынған."
+
+#: addon/globalPlugins/winMate/features/winget.py
+msgid "Administrator rights were not granted."
+msgstr "Әкімші құқықтары берілмеді."
+
+#: addon/globalPlugins/winMate/features/winget.py
+msgid "Open a new command prompt to use the program: windows that are already open do not see it."
+msgstr "Бағдарламаны пайдалану үшін жаңа командалық жолды ашыңыз: бұрын ашылған терезелер оны көрмейді."
+
+#: addon/globalPlugins/winMate/features/winget.py
+msgid "Resetting the WinGet source..."
+msgstr "WinGet көзі бастапқы күйге келтірілуде..."
+
+#: addon/globalPlugins/winMate/features/winget.py
+msgid "Downloading a fresh index..."
+msgstr "Жаңа каталог жүктелуде..."
+
+#: addon/globalPlugins/winMate/features/winget.py
+msgid "The WinGet source was not repaired."
+msgstr "WinGet көзі қалпына келтірілмеді."
+
+#: addon/globalPlugins/winMate/features/winget.py
+msgid "Downloading the libraries..."
+msgstr "Кітапханалар жүктелуде..."
+
+#: addon/globalPlugins/winMate/features/winget.py
+msgid "Downloading WinGet..."
+msgstr "WinGet жүктелуде..."
+
+#: addon/globalPlugins/winMate/features/winget.py
+msgid "Checking the Microsoft signature..."
+msgstr "Microsoft қолтаңбасы тексерілуде..."
+
+#: addon/globalPlugins/winMate/features/winget.py
+msgid "Installing WinGet..."
+msgstr "WinGet орнатылуда..."
+
+#: addon/globalPlugins/winMate/features/winget.py
+msgid "WinGet is installed and ready."
+msgstr "WinGet орнатылды және жұмысқа дайын."
+
+#: addon/globalPlugins/winMate/features/winget.py
+msgid "Checking for updates..."
+msgstr "Жаңартулар тексерілуде..."
+
+#: addon/globalPlugins/winMate/features/winget.py
+msgid "Reading the list of installed programs..."
+msgstr "Орнатылған бағдарламалар тізімі оқылуда..."
+
+#: addon/globalPlugins/winMate/features/winget.py
+msgid "Reading the list of frozen programs..."
+msgstr "Бекітілген бағдарламалар тізімі оқылуда..."
+
+#: addon/globalPlugins/winMate/features/winget.py
+msgid "Saving the list of programs..."
+msgstr "Бағдарламалар тізімі сақталуда..."
+
+#: addon/globalPlugins/winMate/features/winget.py
+msgid "The WinGet source has been repaired."
+msgstr "WinGet көзі қалпына келтірілді."
+
+#: addon/globalPlugins/winMate/features/winget.py
+msgid "The installation of WinGet was stopped."
+msgstr "WinGet орнату тоқтатылды."
+
+#: addon/globalPlugins/winMate/features/winget.py
+msgid "WinGet was not installed."
+msgstr "WinGet орнатылмады."
+
+#: addon/globalPlugins/winMate/features/winget.py
+msgid "WinGet is installed for this computer. Sign out of Windows and sign in again to use it."
+msgstr "WinGet осы компьютерге орнатылды. Пайдалану үшін Windows жүйесінен шығып, қайта кіріңіз."
+
+#: addon/globalPlugins/winMate/features/winget.py
+msgid "WinGet returned code {code}."
+msgstr "WinGet {code} кодын қайтарды."
+
+#: addon/globalPlugins/winMate/features/winget.py
+msgid "WinGet is not installed. Use the command Install or update WinGet."
+msgstr "WinGet орнатылмаған. «WinGet орнату немесе жаңарту» командасын пайдаланыңыз."
+
+#: addon/globalPlugins/winMate/features/winget.py
+msgid "WinGet did not answer in time. Check the internet connection."
+msgstr "WinGet уақытында жауап бермеді. Интернет қосылымын тексеріңіз."
+
+#: addon/globalPlugins/winMate/features/winget.py
+msgid "{name} installed."
+msgstr "{name}: орнатылды."
+
+#: addon/globalPlugins/winMate/features/winget.py
+msgid "Update NVDA from its Help menu: an update from here would stop speech."
+msgstr "NVDA бағдарламасын оның «Анықтама» мәзірінен жаңартыңыз: осы жерден жаңарту сөйлеуді тоқтатар еді."
+
+#: addon/globalPlugins/winMate/features/winget.py
+msgid "This is not a list of programs saved by WinGet."
+msgstr "Бұл WinGet сақтаған бағдарламалар тізімі емес."
+
+#: addon/globalPlugins/winMate/features/winget.py
+msgid "Downloading {name}"
+msgstr "Жүктелуде: {name}"
+
+#: addon/globalPlugins/winMate/features/winget.py
+msgid "Checking the installer of {name}"
+msgstr "Орнатқыш тексерілуде: {name}"
+
+#: addon/globalPlugins/winMate/features/winget.py
+msgid "Installing {name}"
+msgstr "Орнатылуда: {name}"
+
+#: addon/globalPlugins/winMate/features/winget.py
+msgid "Removing {name}"
+msgstr "Жойылуда: {name}"
+
+#: addon/globalPlugins/winMate/features/winget.py
+msgid "WinGet could not be started."
+msgstr "WinGet іске қосылмады."
+
+#: addon/globalPlugins/winMate/features/winget.py
+msgid "Searching for {query}..."
+msgstr "Ізделуде: {query}..."
+
+#: addon/globalPlugins/winMate/features/winget.py
+msgid "Loading information about {name}..."
+msgstr "Мәлімет жүктелуде: {name}..."
+
+#: addon/globalPlugins/winMate/features/winget.py
+msgid "{name} updated."
+msgstr "{name}: жаңартылды."
+
+#: addon/globalPlugins/winMate/features/winget.py
+msgid "{name} removed."
+msgstr "{name}: жойылды."
+
+#: addon/globalPlugins/winMate/features/winget.py
+msgid "Freezing {name}..."
+msgstr "Бекітілуде: {name}..."
+
+#: addon/globalPlugins/winMate/features/winget.py
+msgid "{name}: version frozen."
+msgstr "{name}: нұсқа бекітілді."
+
+#: addon/globalPlugins/winMate/features/winget.py
+msgid "Unfreezing {name}..."
+msgstr "Бекіту алынуда: {name}..."
+
+#: addon/globalPlugins/winMate/features/winget.py
+msgid "{name}: version unfrozen."
+msgstr "{name}: нұсқаны бекіту алынды."
+
+#: addon/globalPlugins/winMate/features/winget.py
+msgid "List saved. Programs: {count}."
+msgstr "Тізім сақталды. Бағдарламалар: {count}."
+
+#: addon/globalPlugins/winMate/features/winget.py
+msgid "Restart Windows to finish."
+msgstr "Аяқтау үшін Windows жүйесін қайта жүктеңіз."
+
+#: addon/globalPlugins/winMate/features/winget.py
+msgid "{old} to {new}"
+msgstr "{old} нұсқасынан {new} нұсқасына"
+
+#: addon/globalPlugins/winMate/features/winget.py
+msgid "{name} is protected from removal in WinMate."
+msgstr "{name} WinMate ішінде жоюдан қорғалған."
+
+#: addon/globalPlugins/winMate/features/winget.py
+msgid "File: {path}"
+msgstr "Файл: {path}"
+
+#: addon/globalPlugins/winMate/features/winget.py
+msgid "{name} skipped."
+msgstr "{name}: өткізіп жіберілді."
+
+#: addon/globalPlugins/winMate/features/winget.py
+msgid "{name}: time is up. You can allow more time in the WinMate settings."
+msgstr "{name}: уақыт бітті. Оны WinMate баптауларында арттыруға болады."
+
+#: addon/globalPlugins/winMate/features/winget.py
+msgid "unknown version"
+msgstr "нұсқасы белгісіз"
+
+#: addon/globalPlugins/winMate/features/winget.py
+msgid "The list was not saved."
+msgstr "Тізім сақталмады."
+
+#: addon/globalPlugins/winMate/ui/base.py
+msgid "Report:"
+msgstr "Есеп:"
+
+#: addon/globalPlugins/winMate/ui/base.py
+msgid "Status:"
+msgstr "Күйі:"
+
+#: addon/globalPlugins/winMate/ui/base.py
+msgid "Cancel"
+msgstr "Бас тарту"
+
+#: addon/globalPlugins/winMate/ui/base.py
+msgid "Close"
+msgstr "Жабу"
+
+#: addon/globalPlugins/winMate/ui/base.py
+msgid "Nothing is selected."
+msgstr "Ештеңе таңдалмаған."
+
+#: addon/globalPlugins/winMate/ui/base.py
+msgid "Copy"
+msgstr "Көшіру"
+
+#: addon/globalPlugins/winMate/ui/base.py
+msgid "Copied."
+msgstr "Көшірілді."
+
+#: addon/globalPlugins/winMate/ui/base.py
+msgid "The text could not be copied."
+msgstr "Мәтінді көшіру мүмкін болмады."
+
+#: addon/globalPlugins/winMate/ui/base.py
+msgid "Ready."
+msgstr "Дайын."
+
+#: addon/globalPlugins/winMate/ui/base.py
+msgid "Error"
+msgstr "Қате"
+
+#: addon/globalPlugins/winMate/ui/base.py
+msgid "Select all"
+msgstr "Барлығын таңдау"
+
+#: addon/globalPlugins/winMate/ui/base.py
+msgid "Select none"
+msgstr "Таңдауды алып тастау"
+
+#: addon/globalPlugins/winMate/ui/base.py
+msgid "Confirmation"
+msgstr "Растау"
+
+#: addon/globalPlugins/winMate/ui/base.py
+msgid "Cancelling..."
+msgstr "Бас тартылуда..."
+
+#: addon/globalPlugins/winMate/ui/base.py
+msgid "Shown: {shown} of {total}."
+msgstr "Көрсетілді: {shown}/{total}."
+
+#: addon/globalPlugins/winMate/ui/base.py
+msgid "Selected: {count}."
+msgstr "Таңдалды: {count}."
+
+#: addon/globalPlugins/winMate/ui/palette.py
+msgid "Command palette"
+msgstr "Командалар палитрасы"
+
+#: addon/globalPlugins/winMate/ui/palette.py
+msgid "Search, then use the up and down arrows and Enter:"
+msgstr "Іздеу, содан кейін жоғары және төмен көрсеткілер мен Enter:"
+
+#: addon/globalPlugins/winMate/ui/palette.py
+msgid "Commands:"
+msgstr "Командалар:"
+
+#: addon/globalPlugins/winMate/ui/palette.py
+msgid "Run"
+msgstr "Орындау"
+
+#: addon/globalPlugins/winMate/ui/palette.py
+msgid "No commands found."
+msgstr "Командалар табылмады."
+
+#: addon/globalPlugins/winMate/ui/palette.py
+msgid "1 of {count}"
+msgstr "1/{count}"
+
+#: addon/globalPlugins/winMate/ui/preferences.py
+msgid "Quiet tones"
+msgstr "Баяу сигналдар"
+
+#: addon/globalPlugins/winMate/ui/preferences.py
+msgid "Speech"
+msgstr "Сөйлеу"
+
+#: addon/globalPlugins/winMate/ui/preferences.py
+msgid "Quiet tones and speech"
+msgstr "Баяу сигналдар және сөйлеу"
+
+#: addon/globalPlugins/winMate/ui/preferences.py
+msgid "Off"
+msgstr "Өшірулі"
+
+#: addon/globalPlugins/winMate/ui/preferences.py
+msgid "Progress of long operations:"
+msgstr "Ұзақ әрекеттердің барысы:"
+
+#: addon/globalPlugins/winMate/ui/preferences.py
+msgid "Volume of the tones, percent:"
+msgstr "Сигналдар қаттылығы, пайыз:"
+
+#: addon/globalPlugins/winMate/ui/preferences.py
+msgid "Seconds between tones when the percentage is unknown:"
+msgstr "Пайызы белгісіз кездегі сигналдар арасындағы секундтар:"
+
+#: addon/globalPlugins/winMate/ui/preferences.py
+msgid "Say when an operation starts"
+msgstr "Әрекет басталғанын айту"
+
+#: addon/globalPlugins/winMate/ui/preferences.py
+msgid "Install programs in the language of NVDA when possible"
+msgstr "Мүмкін болса, бағдарламаларды NVDA тілінде орнату"
+
+#: addon/globalPlugins/winMate/ui/preferences.py
+msgid "Show updates for programs whose installed version is unknown"
+msgstr "Орнатылған нұсқасы белгісіз бағдарламалардың жаңартуларын көрсету"
+
+#: addon/globalPlugins/winMate/ui/preferences.py
+msgid "Time limit for search and lists, seconds:"
+msgstr "Іздеу мен тізімдерге арналған уақыт шегі, секунд:"
+
+#: addon/globalPlugins/winMate/ui/preferences.py
+msgid "Time limit for installing one program, seconds:"
+msgstr "Бір бағдарламаны орнатуға арналған уақыт шегі, секунд:"
+
+#: addon/globalPlugins/winMate/ui/preferences.py
+msgid "Keep a history of operations on this computer"
+msgstr "Осы компьютерде әрекеттер тарихын жүргізу"
+
+#: addon/globalPlugins/winMate/ui/programs.py
+msgid "Install a program"
+msgstr "Бағдарлама орнату"
+
+#: addon/globalPlugins/winMate/ui/programs.py
+msgid "Name or ID of the program:"
+msgstr "Бағдарламаның атауы немесе идентификаторы:"
+
+#: addon/globalPlugins/winMate/ui/programs.py
+msgid "Found programs:"
+msgstr "Табылған бағдарламалар:"
+
+#: addon/globalPlugins/winMate/ui/programs.py
+msgid "Searching..."
+msgstr "Ізделуде..."
+
+#: addon/globalPlugins/winMate/ui/programs.py
+msgid "Loading information..."
+msgstr "Мәлімет жүктелуде..."
+
+#: addon/globalPlugins/winMate/ui/programs.py
+msgid "Update programs"
+msgstr "Бағдарламаларды жаңарту"
+
+#: addon/globalPlugins/winMate/ui/programs.py
+msgid "Programs with updates:"
+msgstr "Жаңартуы бар бағдарламалар:"
+
+#: addon/globalPlugins/winMate/ui/programs.py
+msgid "Remove a program"
+msgstr "Бағдарламаны жою"
+
+#: addon/globalPlugins/winMate/ui/programs.py
+msgid "Installed programs:"
+msgstr "Орнатылған бағдарламалар:"
+
+#: addon/globalPlugins/winMate/ui/programs.py
+msgid "Choose a program"
+msgstr "Бағдарламаны таңдау"
+
+#: addon/globalPlugins/winMate/ui/programs.py
+msgid "Filter:"
+msgstr "Сүзгі:"
+
+#: addon/globalPlugins/winMate/ui/programs.py
+msgid "Freeze program versions"
+msgstr "Бағдарлама нұсқаларын бекіту"
+
+#: addon/globalPlugins/winMate/ui/programs.py
+msgid "Frozen programs, they are never updated:"
+msgstr "Бекітілген бағдарламалар, олар жаңартылмайды:"
+
+#: addon/globalPlugins/winMate/ui/programs.py
+msgid "Save and restore the list of programs"
+msgstr "Бағдарламалар тізімін сақтау және қалпына келтіру"
+
+#: addon/globalPlugins/winMate/ui/programs.py
+msgid "Programs from the file:"
+msgstr "Файлдағы бағдарламалар:"
+
+#: addon/globalPlugins/winMate/ui/programs.py
+msgid "Reading the file..."
+msgstr "Файл оқылуда..."
+
+#: addon/globalPlugins/winMate/ui/programs.py
+msgid "Install or update WinGet"
+msgstr "WinGet орнату немесе жаңарту"
+
+#: addon/globalPlugins/winMate/ui/programs.py
+msgid "Search"
+msgstr "Іздеу"
+
+#: addon/globalPlugins/winMate/ui/programs.py
+msgid "Install"
+msgstr "Орнату"
+
+#: addon/globalPlugins/winMate/ui/programs.py
+msgid "About the program"
+msgstr "Бағдарлама туралы"
+
+#: addon/globalPlugins/winMate/ui/programs.py
+msgid "Nothing was found. Try another name."
+msgstr "Ештеңе табылмады. Басқа атауды байқап көріңіз."
+
+#: addon/globalPlugins/winMate/ui/programs.py
+msgid "Update selected"
+msgstr "Таңдалғандарды жаңарту"
+
+#: addon/globalPlugins/winMate/ui/programs.py
+msgid "Refresh (F5)"
+msgstr "Тізімді жаңарту (F5)"
+
+#: addon/globalPlugins/winMate/ui/programs.py
+msgid "All programs are up to date."
+msgstr "Барлық бағдарлама жаңартылған."
+
+#: addon/globalPlugins/winMate/ui/programs.py
+msgid "Select at least one program."
+msgstr "Кемінде бір бағдарламаны таңдаңыз."
+
+#: addon/globalPlugins/winMate/ui/programs.py
+msgid "Remove..."
+msgstr "Жою..."
+
+#: addon/globalPlugins/winMate/ui/programs.py
+msgid "Freeze"
+msgstr "Бекіту"
+
+#: addon/globalPlugins/winMate/ui/programs.py
+msgid "Freeze a program..."
+msgstr "Бағдарламаны бекіту..."
+
+#: addon/globalPlugins/winMate/ui/programs.py
+msgid "Unfreeze"
+msgstr "Бекітуді алып тастау"
+
+#: addon/globalPlugins/winMate/ui/programs.py
+msgid "There are no frozen programs."
+msgstr "Бекітілген бағдарламалар жоқ."
+
+#: addon/globalPlugins/winMate/ui/programs.py
+msgid "Save the list to a file..."
+msgstr "Тізімді файлға сақтау..."
+
+#: addon/globalPlugins/winMate/ui/programs.py
+msgid "Open a saved list..."
+msgstr "Сақталған тізімді ашу..."
+
+#: addon/globalPlugins/winMate/ui/programs.py
+msgid "Install selected"
+msgstr "Таңдалғандарды орнату"
+
+#: addon/globalPlugins/winMate/ui/programs.py
+msgid "Save the list of programs"
+msgstr "Бағдарламалар тізімін сақтау"
+
+#: addon/globalPlugins/winMate/ui/programs.py
+msgid "Open a saved list of programs"
+msgstr "Сақталған бағдарламалар тізімін ашу"
+
+#: addon/globalPlugins/winMate/ui/programs.py
+msgid "WinGet is installed."
+msgstr "WinGet орнатылған."
+
+#: addon/globalPlugins/winMate/ui/programs.py
+msgid "Found: {count}. Choose a program and press Enter to install it."
+msgstr "Табылды: {count}. Бағдарламаны таңдап, орнату үшін Enter басыңыз."
+
+#: addon/globalPlugins/winMate/ui/programs.py
+msgid "Installing {name}..."
+msgstr "Орнатылуда: {name}..."
+
+#: addon/globalPlugins/winMate/ui/programs.py
+msgid "Show programs whose installed version is unknown"
+msgstr "Орнатылған нұсқасы белгісіз бағдарламаларды көрсету"
+
+#: addon/globalPlugins/winMate/ui/programs.py
+msgid "Updating programs: {count}..."
+msgstr "Бағдарламалар жаңартылуда: {count}..."
+
+#: addon/globalPlugins/winMate/ui/programs.py
+msgid "Removing {name}..."
+msgstr "Жойылуда: {name}..."
+
+#: addon/globalPlugins/winMate/ui/programs.py
+msgid "There is nothing to freeze."
+msgstr "Бекітетін ештеңе жоқ."
+
+#: addon/globalPlugins/winMate/ui/programs.py
+msgid "Installing programs: {count}..."
+msgstr "Бағдарламалар орнатылуда: {count}..."
+
+#: addon/globalPlugins/winMate/ui/programs.py
+msgid "WinGet is the Microsoft program that installs other programs.\nWinMate downloads it from the official Microsoft page on GitHub (about 250 MB), checks the Microsoft signature and installs it. The Microsoft Store is not needed."
+msgstr "WinGet — басқа бағдарламаларды орнататын Microsoft бағдарламасы.\nWinMate оны GitHub сайтындағы Microsoft ресми бетінен жүктейді (шамамен 250 МБ), Microsoft қолтаңбасын тексереді және орнатады. Microsoft Store қажет емес."
+
+#: addon/globalPlugins/winMate/ui/programs.py
+msgid "Updates available: {count}."
+msgstr "Қолжетімді жаңартулар: {count}."
+
+#: addon/globalPlugins/winMate/ui/programs.py
+msgid "Programs: {count}."
+msgstr "Бағдарламалар: {count}."
+
+#: addon/globalPlugins/winMate/ui/programs.py
+msgid "Frozen programs: {count}."
+msgstr "Бекітілген бағдарламалар: {count}."
+
+#: addon/globalPlugins/winMate/ui/programs.py
+msgid "Programs in the list: {total}. Not installed yet and selected: {missing}."
+msgstr "Тізімдегі бағдарламалар: {total}. Әлі орнатылмаған және таңдалған: {missing}."
+
+#: addon/globalPlugins/winMate/ui/programs.py
+msgid "Remove {name}? The program and its files will be deleted."
+msgstr "{name} жойылсын ба? Бағдарлама мен оның файлдары жойылады."
+
+#: addon/globalPlugins/winMate/ui/queue.py
+msgid "Skip this program"
+msgstr "Бұл бағдарламаны өткізіп жіберу"
+
+#: addon/globalPlugins/winMate/ui/queue.py
+msgid "Skipping..."
+msgstr "Өткізіп жіберілуде..."
+
+#: addon/globalPlugins/winMate/ui/queue.py
+msgid "Done: {ok} of {total}."
+msgstr "Орындалды: {ok}/{total}."
+
+#: addon/globalPlugins/winMate/ui/queue.py
+msgid "Result"
+msgstr "Нәтиже"
+
+#: addon/globalPlugins/winMate/ui/queue.py
+msgid "Errors: {count}."
+msgstr "Қателер: {count}."
+
+#: addon/globalPlugins/winMate/ui/queue.py
+msgid "Skipped: {count}."
+msgstr "Өткізіп жіберілді: {count}."
+
+#: addon/globalPlugins/winMate/ui/reports.py
+msgid "Collecting information..."
+msgstr "Мәлімет жиналуда..."
+
+#: addon/globalPlugins/winMate/ui/reports.py
+msgid "Refreshed."
+msgstr "Жаңартылды."
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "Processes"
+msgstr "Процестер"
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "Programs and processes:"
+msgstr "Бағдарламалар мен процестер:"
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "Reading the list of processes..."
+msgstr "Процестер тізімі оқылуда..."
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "Restart Explorer? Open folder windows will be closed."
+msgstr "Жетектеуші қайта іске қосылсын ба? Ашық қалта терезелері жабылады."
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "Programs that start with Windows"
+msgstr "Автоматты іске қосылатын бағдарламалар"
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "Programs:"
+msgstr "Бағдарламалар:"
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "Reading the startup list..."
+msgstr "Автоматты іске қосу тізімі оқылуда..."
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "Windows services"
+msgstr "Windows қызметтері"
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "Services:"
+msgstr "Қызметтер:"
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "Show:"
+msgstr "Көрсету:"
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "Start type:"
+msgstr "Іске қосу түрі:"
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "Reading the list of services..."
+msgstr "Қызметтер тізімі оқылуда..."
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "Starting {name}..."
+msgstr "Іске қосылуда: {name}..."
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "Stopping {name}..."
+msgstr "Тоқтатылуда: {name}..."
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "Restarting {name}..."
+msgstr "Қайта іске қосылуда: {name}..."
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "Stop the service {name}? Programs that depend on it may stop working."
+msgstr "{name} қызметі тоқтатылсын ба? Оған тәуелді бағдарламалар жұмысын тоқтатуы мүмкін."
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "Restart the service {name}? Programs that depend on it may be interrupted."
+msgstr "{name} қызметі қайта іске қосылсын ба? Оған тәуелді бағдарламалар үзілуі мүмкін."
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "Quick settings"
+msgstr "Жылдам баптаулар"
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "Power plan:"
+msgstr "Қуат жоспары:"
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "Reading the settings..."
+msgstr "Баптаулар оқылуда..."
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "Applying the settings..."
+msgstr "Баптаулар қолданылуда..."
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "DNS servers"
+msgstr "DNS серверлері"
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "Connection:"
+msgstr "Қосылым:"
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "DNS service:"
+msgstr "DNS қызметі:"
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "Reading the network settings..."
+msgstr "Желі баптаулары оқылуда..."
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "Reset the network settings of Windows (Winsock and TCP/IP)? Manual addresses will be lost, VPN programs may need to be set up again, and Windows must be restarted."
+msgstr "Windows желілік баптаулары (Winsock және TCP/IP) қалпына келтірілсін бе? Қолмен орнатылған мекенжайлар жоғалады, VPN бағдарламаларын қайта баптау қажет болуы мүмкін, ал Windows жүйесін қайта жүктеу керек болады."
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "Clean up Windows"
+msgstr "Windows жүйесін тазарту"
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "What to clean:"
+msgstr "Нені тазарту керек:"
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "Counting files. Nothing is deleted..."
+msgstr "Файлдар саналуда. Ештеңе жойылмайды..."
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "Cleaning..."
+msgstr "Тазартылуда..."
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "Check Windows system files"
+msgstr "Windows жүйелік файлдарын тексеру"
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "Check:"
+msgstr "Тексеру:"
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "Close politely"
+msgstr "Әдеттегідей жабу"
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "End task... (Delete)"
+msgstr "Тапсырманы аяқтау... (Delete)"
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "Restart Explorer..."
+msgstr "Жетектеушіні қайта іске қосу..."
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "Restarting Explorer..."
+msgstr "Жетектеуші қайта іске қосылуда..."
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "Switch on or off (Space)"
+msgstr "Қосу немесе өшіру (бос орын)"
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "Command line"
+msgstr "Командалық жол"
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "Start"
+msgstr "Іске қосу"
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "Stop..."
+msgstr "Тоқтату..."
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "Restart..."
+msgstr "Қайта іске қосу..."
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "Apply start type"
+msgstr "Іске қосу түрін қолдану"
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "This start type is already set."
+msgstr "Бұл іске қосу түрі бұрыннан орнатылған."
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "Apply"
+msgstr "Қолдану"
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "Nothing has changed."
+msgstr "Ештеңе өзгерген жоқ."
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "Reset the network..."
+msgstr "Желіні қалпына келтіру..."
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "There is no active network connection."
+msgstr "Белсенді желілік қосылым жоқ."
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "Resetting the network..."
+msgstr "Желі қалпына келтірілуде..."
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "Clean..."
+msgstr "Тазарту..."
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "Count again (F5)"
+msgstr "Қайта санау (F5)"
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "Select at least one item."
+msgstr "Кемінде бір тармақты таңдаңыз."
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "Only programs with windows"
+msgstr "Тек терезесі бар бағдарламалар"
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "End {name}? Unsaved work in this program will be lost."
+msgstr "{name} аяқталсын ба? Бұл бағдарламадағы сақталмаған жұмыс жоғалады."
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "All services"
+msgstr "Барлық қызметтер"
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "Running"
+msgstr "Жұмыс істеп тұрғандар"
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "Stopped"
+msgstr "Тоқтатылғандар"
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "Changing the start type of {name}..."
+msgstr "Іске қосу түрі өзгертілуде: {name}..."
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "Show file name extensions in Explorer"
+msgstr "Жетектеушіде файл кеңейтімдерін көрсету"
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "Show hidden files in Explorer"
+msgstr "Жетектеушіде жасырын файлдарды көрсету"
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "Changing DNS: {profile}..."
+msgstr "DNS өзгертілуде: {profile}..."
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "Delete these files permanently?"
+msgstr "Бұл файлдар біржола жойылсын ба?"
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "Programs and processes: {count}."
+msgstr "Бағдарламалар мен процестер: {count}."
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "Closing {name}..."
+msgstr "Жабылуда: {name}..."
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "Ending {name}..."
+msgstr "Аяқталуда: {name}..."
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "Programs: {total}, switched on: {enabled}."
+msgstr "Бағдарламалар: {total}, қосулы: {enabled}."
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "Switching on {name}..."
+msgstr "Қосылуда: {name}..."
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "Switching off {name}..."
+msgstr "Өшірілуде: {name}..."
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "Services: {count}."
+msgstr "Қызметтер: {count}."
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "Up to {size} can be freed. Nothing has been deleted yet."
+msgstr "{size} дейін босатуға болады. Әзірге ештеңе жойылған жоқ."

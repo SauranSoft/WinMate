@@ -11,6 +11,8 @@ from ..i18n import _
 
 REBOOT_CODE = 3010
 TIMEOUT = 3 * 3600
+NO_REPAIR_FILES = (0x800F0915, 0x800F081F)
+NO_DOWNLOAD = (0x800F0906, 0x800F0907)
 
 
 @dataclass(frozen=True)
@@ -64,7 +66,17 @@ def interpret_dism(mode: str, code: int, output: str) -> tuple[bool, str]:
 	"""Read the answer of DISM, which is always asked to speak English."""
 	text = output.lower()
 	if code not in (0, REBOOT_CODE):
-		return False, _("DISM ended with an error.")
+		if code in NO_REPAIR_FILES:
+			return False, _(
+				"The Windows image is not fully repaired: Windows Update does not have some of the healthy files. "
+				"Another try will not help, installation media of the same Windows is needed. "
+				"The user guide explains how to use it."
+			)
+		if code in NO_DOWNLOAD:
+			return False, _(
+				"DISM could not download healthy files. Check the internet connection and run the repair again."
+			)
+		return False, _("DISM ended with error {code}.").format(code=f"0x{code:08X}" if code > 65535 else code)
 	if "no component store corruption detected" in text:
 		return True, _("The Windows image is healthy.")
 	if "is repairable" in text:

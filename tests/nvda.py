@@ -86,7 +86,7 @@ def install(*, secure: bool = False) -> None:
 	_module(
 		"addonHandler",
 		getCodeAddon=lambda: types.SimpleNamespace(
-			manifest={"version": "1.1.0"}, getDocFilePath=lambda: "", path=str(ADDON)
+			manifest={"version": "1.1.1"}, getDocFilePath=lambda: "", path=str(ADDON)
 		),
 	)
 	_module("api", copyToClip=lambda text, notify=False: True)

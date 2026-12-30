@@ -2,13 +2,14 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import replace
 
 import ui
 import wx
 
 from ..app import App
-from ..core.result import Outcome
+from ..core.result import Outcome, Status
 from ..core.tasks import Job
 from ..core.text import format_size
 from ..features import cleaner, integrity, network, processes, services, startup, tweaks
@@ -62,7 +63,12 @@ class ProcessesDialog(ListDialog):
 			apps.sort(key=lambda item: order.get(item.key, len(order)))
 			reading = self.selected.key if self.selected and self.list.HasFocus() else None
 			known = {item.key: item for item in self.items}
-			self.set_items([known.get(item.key, item) if item.key == reading else item for item in apps])
+
+			def still(item: processes.AppGroup) -> processes.AppGroup:
+				old = known.get(item.key)
+				return old if old and item.key == reading and old.has_window == item.has_window else item
+
+			self.set_items([still(item) for item in apps])
 			self.set_status(_("Programs and processes: {count}.").format(count=len(self.visible)))
 
 		self.poll(processes.list_apps, show)
@@ -76,6 +82,16 @@ class ProcessesDialog(ListDialog):
 	def _after(self, _outcome: Outcome) -> None:
 		self._auto_refresh()
 
+	@staticmethod
+	def _on_current(
+		item: processes.AppGroup, action: Callable[[processes.AppGroup, Job], Outcome], job: Job
+	) -> Outcome:
+		"""The line may be older than the program: act on the processes that run now."""
+		now = processes.refreshed(item)
+		if now is None:
+			return Outcome(Status.OK, _("{name} is not running any more.").format(name=item.name))
+		return action(now, job)
+
 	def _on_close_app(self) -> None:
 		item = self.selected
 		if item is not None:
@@ -84,7 +100,7 @@ class ProcessesDialog(ListDialog):
 				"system",
 				"process_close",
 				item.name,
-				lambda job: processes.close_app(item, job),
+				lambda job: self._on_current(item, processes.close_app, job),
 				self._after,
 			)
 
@@ -103,7 +119,7 @@ class ProcessesDialog(ListDialog):
 				"system",
 				"process_end",
 				item.name,
-				lambda job: processes.end_app(item, job),
+				lambda job: self._on_current(item, processes.end_app, job),
 				self._after,
 			)
 

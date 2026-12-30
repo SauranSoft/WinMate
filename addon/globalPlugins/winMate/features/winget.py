@@ -16,9 +16,11 @@ from ..core import process
 from ..core.elevation import run_elevated
 from ..core.result import OperationCancelled, Outcome, SecurityError, Status, WinMateError
 from ..core.security import (
+	check_installed_id,
 	check_json_path,
 	check_package_id,
 	check_query,
+	is_local_id,
 	is_package_id,
 	is_uninstall_protected,
 	is_upgrade_protected,
@@ -27,7 +29,8 @@ from ..core.tasks import Job
 from ..i18n import _
 
 SOURCE = "winget"
-COMMON = ["--source", SOURCE, "--accept-source-agreements", "--disable-interactivity"]
+ANY_SOURCE = ["--accept-source-agreements", "--disable-interactivity"]
+COMMON = ["--source", SOURCE, *ANY_SOURCE]
 SILENT = ["--exact", "--silent", "--accept-package-agreements", *COMMON]
 
 NOT_FOUND = 0x8A150014
@@ -60,6 +63,11 @@ class Package:
 		return self.id.endswith("…")
 
 	@property
+	def local(self) -> bool:
+		"""The program is installed, but the WinGet catalogue does not have it."""
+		return is_local_id(self.id)
+
+	@property
 	def upgrade_protected(self) -> bool:
 		return is_upgrade_protected(self.id)
 
@@ -73,7 +81,8 @@ class Package:
 			text += ", " + _("{old} to {new}").format(old=self.version or _("unknown version"), new=self.available)
 		elif self.version:
 			text += f", {self.version}"
-		if self.name.lower() != self.id.lower():
+		# The identifier of a local program is a registry key or a long package name: only noise in speech.
+		if self.name.lower() != self.id.lower() and not self.local:
 			text += f", {self.id}"
 		return text
 
@@ -153,13 +162,16 @@ def _column_starts(header: list[str], body: list[list[str]]) -> list[int]:
 	return starts
 
 
-def _packages(rows: Iterable[list[str]], *, available: bool = False, pin: bool = False) -> list[Package]:
+def _packages(
+	rows: Iterable[list[str]], *, available: bool = False, pin: bool = False, local: bool = False
+) -> list[Package]:
 	found: dict[str, Package] = {}
 	for row in rows:
 		row = [*row, "", "", "", ""]
 		name, identifier, version = row[0], row[1], row[2]
 		cut = identifier.endswith("…") and " " not in identifier
-		if not cut and not (is_package_id(identifier) and "." in identifier):
+		known = is_package_id(identifier) and "." in identifier
+		if not (cut or known or (local and is_local_id(identifier))):
 			continue
 		found.setdefault(
 			identifier.lower(),
@@ -315,6 +327,11 @@ class WinGet:
 		job.report(_("Reading the list of installed programs..."))
 		return _packages(parse_table(self._query(["list", *COMMON], job)))
 
+	def removable(self, job: Job) -> list[Package]:
+		"""Return every installed program, also those that did not come from the WinGet catalogue."""
+		job.report(_("Reading the list of installed programs..."))
+		return _packages(parse_table(self._query(["list", *ANY_SOURCE], job)), local=True)
+
 	def pins(self, job: Job) -> list[Package]:
 		job.report(_("Reading the list of frozen programs..."))
 		output = self._query(["pin", "list", "--disable-interactivity"], job, empty=(NOT_FOUND, NO_PIN))
@@ -354,8 +371,9 @@ class WinGet:
 		if package.uninstall_protected:
 			raise SecurityError(_("{name} is protected from removal in WinMate.").format(name=package.name))
 		reader = _ProgressReader(job, package.name, Phase.REMOVE)
+		source = ANY_SOURCE if package.local else COMMON
 		result = self._run(
-			["uninstall", "--id", check_package_id(package.id), "--exact", "--silent", *COMMON],
+			["uninstall", "--id", check_installed_id(package.id), "--exact", "--silent", *source],
 			job,
 			self._install_timeout,
 			reader,

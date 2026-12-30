@@ -19,7 +19,7 @@ English: WinMate is an NVDA add-on for managing Windows from the keyboard. See t
 
 ## Установка
 
-1. Загрузите файл `winMate-1.1.0.nvda-addon` со страницы выпусков (Releases).
+1. Загрузите файл `winMate-1.1.1.nvda-addon` со страницы выпусков (Releases).
 2. Откройте его клавишей Enter и подтвердите установку в NVDA.
 3. После перезапуска NVDA откройте меню NVDA, «Инструменты», WinMate.
 

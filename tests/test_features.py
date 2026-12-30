@@ -76,6 +76,27 @@ class WinGetTests(unittest.TestCase):
 			[("7-Zip 26.06 (x64 edition)", "7zip.7zip", "26.06.00.0"), ("日本語アプリ", "Vendor.App", "1.0")],
 		)
 
+	def test_programs_outside_the_catalogue_can_be_removed(self) -> None:
+		rows = (
+			"Name        Id                     Version Source",
+			"---------------------------------------------",
+			"UniLoad Pro ARP\\User\\X64\\{3F0}_is1 16.0.0",
+			"WhatsApp    9NKSQGP7F2NH           2.26    msstore",
+			"7-Zip       7zip.7zip              26.06   winget",
+		)
+		answer = ProcessResult(0, "\n".join(rows) + "\n")
+		client = self.client(answer, answer, ProcessResult(0, ""), ProcessResult(0, ""))
+		self.assertEqual([item.id for item in client.installed(Job())], ["7zip.7zip"])
+		found = client.removable(Job())
+		self.assertNotIn("--source", self.commands[1])
+		self.assertEqual([item.name for item in found], ["UniLoad Pro", "WhatsApp", "7-Zip"])
+		self.assertEqual(found[0].label(), "UniLoad Pro, 16.0.0")
+		client.uninstall(found[0], Job())
+		self.assertIn(found[0].id, self.commands[2])
+		self.assertNotIn("--source", self.commands[2])
+		client.uninstall(found[2], Job())
+		self.assertIn("--source", self.commands[3])
+
 	def test_two_tables_and_footers(self) -> None:
 		packages = winget._packages(winget.parse_table(UPGRADE), available=True)
 		self.assertIn(("PKI.NCALayer", "1.4-260825"), [(item.id, item.available) for item in packages])
@@ -365,7 +386,10 @@ class IntegrityTests(unittest.TestCase):
 	def test_dism(self) -> None:
 		self.assertTrue(integrity.interpret_dism("CheckHealth", 0, "No component store corruption detected.")[0])
 		self.assertFalse(integrity.interpret_dism("ScanHealth", 0, "The component store is repairable.")[0])
-		self.assertFalse(integrity.interpret_dism("RestoreHealth", 0x800F081F, "Error")[0])
+		for code, words in ((0x800F0915, "media"), (0x800F081F, "media"), (0x800F0906, "internet"), (87, "87")):
+			good, text = integrity.interpret_dism("RestoreHealth", code, "Error")
+			self.assertFalse(good)
+			self.assertIn(words, text)
 
 
 class NetworkTests(unittest.TestCase):

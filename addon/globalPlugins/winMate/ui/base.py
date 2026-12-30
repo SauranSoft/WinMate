@@ -450,6 +450,9 @@ class ListDialog(TaskDialog):
 		index = self.list.GetSelection()
 		return self.visible[index] if 0 <= index < len(self.visible) else None
 
+	def line(self, item: Any) -> str:
+		return item.label()
+
 	def set_items(self, items: Sequence[Any]) -> None:
 		self.items = list(items)
 		self.apply_filter()
@@ -460,7 +463,7 @@ class ListDialog(TaskDialog):
 		selected_key = self.key(current) if current is not None else None
 		index = max(0, self.list.GetSelection())
 		words = self.filter.GetValue().lower().split() if self.filter else []
-		pairs = [(item, item.label()) for item in self.items if self.accepts(item)]
+		pairs = [(item, self.line(item)) for item in self.items if self.accepts(item)]
 		if words:
 			pairs = [pair for pair in pairs if all(word in self.search_text(pair[0]) for word in words)]
 		self.visible = [item for item, _label in pairs]
@@ -481,7 +484,7 @@ class ListDialog(TaskDialog):
 		self.update_controls()
 
 	def search_text(self, item: Any) -> str:
-		return item.label().lower()
+		return self.line(item).lower()
 
 	def _on_filter(self) -> None:
 		self.apply_filter()
@@ -494,19 +497,29 @@ class ListDialog(TaskDialog):
 			event.Skip()
 
 
+class CheckList(nvdaControls.CustomCheckListBox):
+	"""NVDA asks about a line that has just disappeared, and wxWidgets answers with an error."""
+
+	def IsChecked(self, item: int) -> bool:
+		return 0 <= item < self.GetCount() and super().IsChecked(item)
+
+	def IsSelected(self, item: int) -> bool:
+		return 0 <= item < self.GetCount() and super().IsSelected(item)
+
+
 class CheckListDialog(TaskDialog):
 	"""A window with a list of check boxes."""
 
 	def build_checklist(self, label: str) -> None:
 		self.items: list[Any] = []
-		self.list = self.helper.addLabeledControl(label, nvdaControls.CustomCheckListBox, size=self.size(640, 260))
+		self.list = self.helper.addLabeledControl(label, CheckList, size=self.size(640, 260))
 		self.add_buttons((_("Select all"), self.select_all), (_("Select none"), self.select_none))
 
 	def current_target(self) -> wx.Window | None:
 		return self.list if self.items else self._status
 
 	def update_controls(self) -> None:
-		# NVDA's check list raises errors when an empty one has the focus.
+		# An empty list has nothing to read.
 		if not self.items and self.list.HasFocus():
 			self._status.SetFocus()
 		self.list.Enable(bool(self.items))

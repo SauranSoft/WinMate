@@ -21,7 +21,7 @@ from globalPlugins import winMate  # noqa: E402
 from globalPlugins.winMate import commands, settings  # noqa: E402
 from globalPlugins.winMate.app import App  # noqa: E402
 from globalPlugins.winMate.core.result import Outcome, Status, WinMateError  # noqa: E402
-from globalPlugins.winMate.features import cleaner, network, startup, updates, winget  # noqa: E402
+from globalPlugins.winMate.features import cleaner, network, processes, startup, updates, winget  # noqa: E402
 from globalPlugins.winMate.features.winget import Package  # noqa: E402
 from globalPlugins.winMate.ui import base, palette, preferences, programs, reports, system, update  # noqa: E402
 
@@ -39,7 +39,7 @@ class FakeWinGet:
 	def _packages(self, *_args, **_options):
 		return list(PACKAGES)
 
-	search = upgrades = installed = pins = _packages
+	search = upgrades = installed = removable = pins = _packages
 
 	def install(self, package, job):
 		self.calls.append(("install", package.id))
@@ -221,6 +221,41 @@ class WindowTests(unittest.TestCase):
 	def test_only_the_base_window_creates_timers(self) -> None:
 		for path in (nvda.PLUGIN / "ui").glob("*.py"):
 			self.assertEqual(path.read_text(encoding="utf-8").count("wx.Timer("), path.name == "base.py", path.name)
+
+	def test_check_list_answers_about_missing_lines(self) -> None:
+		window = self.open(programs.UpgradeDialog)
+		self.assertTrue(window.list.IsChecked(0))
+		window.list.Set([])
+		for line in (-1, 0, 5):
+			self.assertFalse(window.list.IsChecked(line))
+			self.assertFalse(window.list.IsSelected(line))
+
+	def test_end_task_works_after_the_program_restarted(self) -> None:
+		def group(pid: int) -> processes.AppGroup:
+			return processes.AppGroup("app.exe", "App", (processes.ProcessInfo(pid, 1, "app.exe", 0, 1),), False)
+
+		ended = []
+		running = [group(1)]
+
+		def end(app, job):
+			ended.append(app.processes[0].pid)
+			return Outcome(Status.OK, "ended")
+
+		with (
+			mock.patch.object(processes, "list_apps", lambda: list(running)),
+			mock.patch.object(processes, "end_app", end),
+			mock.patch.object(base.BaseDialog, "confirm", lambda *_args: True),
+		):
+			window = self.open(system.ProcessesDialog)
+			running[:] = [group(2)]
+			window._on_end()
+			self.assertTrue(pump(lambda: not window.busy))
+			self.assertEqual(ended, [2])
+			running.clear()
+			window._on_end()
+			self.assertTrue(pump(lambda: not window.busy))
+			self.assertEqual(ended, [2])
+			self.assertIn("app.exe is not running any more.", nvda.spoken)
 
 	def test_empty_check_list_cannot_have_the_focus(self) -> None:
 		with mock.patch.object(self.fake, "upgrades", lambda *args, **options: [], create=True):
@@ -410,7 +445,7 @@ class UpdateTests(unittest.TestCase):
 	def test_manual_check_always_answers(self) -> None:
 		with mock.patch.object(updates, "find_update", lambda current, job: None):
 			update.check_now(self.app)
-			self.assertTrue(pump(lambda: "WinMate 1.1.0 is the latest version." in nvda.spoken))
+			self.assertTrue(pump(lambda: "WinMate 1.1.1 is the latest version." in nvda.spoken))
 
 
 class PluginTests(unittest.TestCase):

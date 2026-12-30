@@ -555,8 +555,16 @@ msgid "SFC finished. Read its answer in the report."
 msgstr "SFC завершил работу. Прочитайте его ответ в отчёте."
 
 #: addon/globalPlugins/winMate/features/integrity.py
-msgid "DISM ended with an error."
-msgstr "DISM завершился с ошибкой."
+msgid "The Windows image is not fully repaired: Windows Update does not have some of the healthy files. Another try will not help, installation media of the same Windows is needed. The user guide explains how to use it."
+msgstr "Образ Windows восстановлен не полностью: в Центре обновления Windows нет части исправных файлов. Повторять бесполезно, нужен установочный носитель такой же Windows. Как им воспользоваться, написано в руководстве."
+
+#: addon/globalPlugins/winMate/features/integrity.py
+msgid "DISM could not download healthy files. Check the internet connection and run the repair again."
+msgstr "DISM не удалось загрузить исправные файлы. Проверьте подключение к интернету и запустите восстановление ещё раз."
+
+#: addon/globalPlugins/winMate/features/integrity.py
+msgid "DISM ended with error {code}."
+msgstr "DISM завершился с ошибкой {code}."
 
 #: addon/globalPlugins/winMate/features/integrity.py
 msgid "The Windows image is healthy."
@@ -1637,6 +1645,10 @@ msgstr "Сбор сведений..."
 #: addon/globalPlugins/winMate/ui/reports.py
 msgid "Refreshed."
 msgstr "Обновлено."
+
+#: addon/globalPlugins/winMate/ui/system.py
+msgid "{name} is not running any more."
+msgstr "{name} больше не работает."
 
 #: addon/globalPlugins/winMate/ui/system.py
 msgid "Processes"

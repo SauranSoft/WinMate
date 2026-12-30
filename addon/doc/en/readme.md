@@ -1,4 +1,4 @@
-# WinMate 1.1.0: user guide
+# WinMate 1.1.1: user guide
 
 ## What WinMate does
 
@@ -42,7 +42,7 @@ Check programs with Space and press Update selected. The button Skip this progra
 
 ### Remove a program
 
-Type a part of the name in the filter field, press Down arrow to move to the list and press Remove. NVDA and WinGet cannot be removed here.
+Type a part of the name in the filter field, press Down arrow to move to the list and press Remove. NVDA and WinGet cannot be removed here. The list has all installed programs, also those from the Microsoft Store and from ordinary installers. Parts of Windows and libraries of other programs are marked as protected.
 
 ### Freeze program versions
 
@@ -94,6 +94,8 @@ WinMate counts the files first and deletes nothing. Select what you need and con
 ### Check Windows system files
 
 Start with the quick DISM check. If damage is found, repair the image, then run SFC. The repair can take up to forty minutes. Do not switch the computer off.
+
+If WinMate says that Windows Update does not have some files, connect installation media of the same Windows edition, language and build. Open a command prompt as administrator and run `DISM /Online /Cleanup-Image /RestoreHealth /Source:WIM:E:\sources\install.wim:1 /LimitAccess`. Replace E with the letter of your media and 1 with the number of your edition. The command `DISM /Get-WimInfo /WimFile:E:\sources\install.wim` lists the numbers.
 
 ## Services and sound
 
@@ -154,6 +156,13 @@ If there is no new version or no internet, WinMate says nothing. You can check b
 - An installation ran out of time: raise the limit in the WinMate settings.
 - PowerShell is restricted by your organization: operations with administrator rights may be unavailable. Contact your administrator.
 - Unexpected error: open the NVDA log and attach it to your report. Check it for personal data first.
+
+## What is new in version 1.1.1
+
+- End task and Close politely work when the program has restarted since the list was read.
+- Remove a program shows all installed programs, not only those that the WinGet catalogue knows.
+- When DISM cannot find healthy files, WinMate explains the reason and what to do.
+- Fixed the remaining errors in the NVDA log in lists with check boxes.
 
 ## What is new in version 1.1.0
 

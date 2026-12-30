@@ -159,6 +159,9 @@ class UninstallDialog(ListDialog):
 		self.filter.SetFocus()
 		self.refresh()
 
+	def line(self, item: Package) -> str:
+		return f"{item.label()}, {_('protected')}" if item.uninstall_protected else item.label()
+
 	def update_controls(self) -> None:
 		item = self.selected
 		self._remove.Enable(item is not None and not item.uninstall_protected and not item.truncated)
@@ -170,7 +173,7 @@ class UninstallDialog(ListDialog):
 			self.set_items(packages)
 			self.say(_("Programs: {count}.").format(count=len(packages)))
 
-		self.start_read(_("Reading the list of installed programs..."), client.installed, show)
+		self.start_read(_("Reading the list of installed programs..."), client.removable, show)
 
 	def _on_remove(self) -> None:
 		package = self.selected

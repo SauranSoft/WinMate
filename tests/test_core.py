@@ -34,6 +34,30 @@ class SecurityTests(unittest.TestCase):
 		for bad in ("", "-x", "a b", "a/b", "Microsoft.VisualStudio…", 'a"b'):
 			self.assertFalse(security.is_package_id(bad), bad)
 
+	def test_ids_of_local_programs(self) -> None:
+		for good in (
+			"ARP\\Machine\\X64\\{1CEAC85D-2590}_is1",
+			"ARP\\User\\X86\\A (b) & c",
+			"MSIX\\A.B_1.0_x64__8wek",
+			"9NKSQGP7F2NH",
+		):
+			self.assertEqual(security.check_installed_id(good), good)
+			self.assertFalse(security.is_package_id(good) and "." in good, good)
+		for bad in ("", "-x", "ARP\\", 'ARP\\a"b', "ARP\\long…", "MSIX\\a\nb", "HKLM\\a"):
+			with self.subTest(bad), self.assertRaises(SecurityError):
+				security.check_installed_id(bad)
+
+	def test_parts_of_windows_cannot_be_removed(self) -> None:
+		for name in (
+			"ARP\\Machine\\X86\\NVDA",
+			"MSIX\\Microsoft.WindowsStore_1.0_x64__8wekyb3d8bbwe",
+			"MSIX\\Microsoft.DesktopAppInstaller_1.0_x64__8wekyb3d8bbwe",
+			"MSIX\\Microsoft.VCLibs.140.00_14.0_x64__8wekyb3d8bbwe",
+		):
+			self.assertTrue(security.is_uninstall_protected(name), name)
+		for name in ("9NKSQGP7F2NH", "ARP\\User\\X64\\App", "MSIX\\LocalSend.App_1.19_x64__jmy6"):
+			self.assertFalse(security.is_uninstall_protected(name), name)
+
 	def test_service_names(self) -> None:
 		for good in ("Spooler", "MSSQL$SQLEXPRESS", "Dell Data Vault"):
 			self.assertEqual(security.check_service_name(good), good)

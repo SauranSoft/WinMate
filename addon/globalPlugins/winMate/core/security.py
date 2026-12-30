@@ -25,6 +25,25 @@ except ImportError:
 PROTECTED_UPGRADE_IDS = frozenset({"nvaccess.nvda", "nvaccess.nvda.beta"})
 PROTECTED_UNINSTALL_IDS = PROTECTED_UPGRADE_IDS | {"microsoft.desktopappinstaller", "microsoft.appinstaller"}
 
+# Store packages that Windows, the Store, WinGet or other programs are built on.
+_SYSTEM_PACKAGES = (
+	"microsoft.desktopappinstaller",
+	"microsoft.directxruntime",
+	"microsoft.languageexperiencepack",
+	"microsoft.microsoftedge.",
+	"microsoft.net.native.",
+	"microsoft.sechealthui",
+	"microsoft.services.store.",
+	"microsoft.storepurchaseapp",
+	"microsoft.ui.xaml.",
+	"microsoft.vclibs.",
+	"microsoft.winappruntime.",
+	"microsoft.windowsappruntime.",
+	"microsoft.windowsstore",
+	"microsoft.winget.",
+	"microsoftcorporationii.winappruntime.",
+)
+
 PROTECTED_PROCESSES = frozenset(
 	{
 		"system",
@@ -95,6 +114,8 @@ MAX_JSON_BYTES = 2 * 1024 * 1024
 
 _QUERY_FORBIDDEN = re.compile(r"[\x00-\x1f\x7f&|;<>`$\"]")
 _PACKAGE_ID = re.compile(r"^[^\s\\/:*?\"<>|\x00-\x1f\u2026-][^\s\\/:*?\"<>|\x00-\x1f\u2026]{0,127}$")
+# Programs that are not in the WinGet catalogue: Windows registry, Store package, Store product.
+_LOCAL_ID = re.compile(r"^(?:(?:ARP|MSIX)\\[^\x00-\x1f\x7f\"\u2026]{1,400}|[0-9A-Z]{12,14})$", re.IGNORECASE)
 _LOCALE = re.compile(r"^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8}){0,2}$")
 _SERVICE = re.compile(r"^[^\x00-\x1f\\/'\"`$;|&<>-][^\x00-\x1f\\/'\"`;|&<>]{0,255}$")
 _GUID = re.compile(r"^\{?[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}\}?$")
@@ -168,6 +189,15 @@ def check_package_id(text: str) -> str:
 	return text
 
 
+def is_local_id(text: str) -> bool:
+	"""Return True if ``text`` names an installed program that the WinGet catalogue does not have."""
+	return bool(_LOCAL_ID.match(text))
+
+
+def check_installed_id(text: str) -> str:
+	return text if is_local_id(text) else check_package_id(text)
+
+
 def normalize_locale(tag: str | None) -> str | None:
 	"""Turn 'pt_BR' into 'pt-BR'; return None for anything that is not a language tag."""
 	cleaned = (tag or "").strip().replace("_", "-")
@@ -199,7 +229,13 @@ def is_upgrade_protected(package_id: str) -> bool:
 
 
 def is_uninstall_protected(package_id: str) -> bool:
-	return package_id.strip().lower() in PROTECTED_UNINSTALL_IDS
+	lowered = package_id.strip().lower()
+	if lowered in PROTECTED_UNINSTALL_IDS:
+		return True
+	kind, _separator, rest = lowered.partition("\\")
+	if kind == "arp":
+		return rest.rpartition("\\")[2] == "nvda"
+	return kind == "msix" and rest.startswith(_SYSTEM_PACKAGES)
 
 
 def is_protected_process(name: str, pid: int) -> bool:

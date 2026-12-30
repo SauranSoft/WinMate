@@ -201,6 +201,11 @@ def list_apps() -> list[AppGroup]:
 	return apps
 
 
+def refreshed(app: AppGroup) -> AppGroup | None:
+	"""Return the program as it is now. It may have restarted since the list was read."""
+	return next((item for item in list_apps() if item.key == app.key), None)
+
+
 def _with_children(roots: tuple[ProcessInfo, ...], everything: list[ProcessInfo]) -> list[ProcessInfo]:
 	"""Return the processes and their descendants, leaving out protected branches.
 

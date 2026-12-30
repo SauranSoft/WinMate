@@ -19,7 +19,7 @@ jobs:
         with:
           python-version: "3.13"
       - run: python -m pip install wxPython==4.2.4
-        if: matrix.part == 'ui'
+        if: matrix.part != 'package'
       - run: python -B -m unittest tests.test_${{ matrix.part }}
       - run: python -B build_addon.py
         if: matrix.part == 'package'

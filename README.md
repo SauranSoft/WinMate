@@ -36,7 +36,7 @@ English: WinMate is an NVDA add-on for managing Windows from the keyboard. See t
 
 Устройство дополнения описано в [ARCHITECTURE.md](ARCHITECTURE.md), история версий — в [CHANGELOG.md](CHANGELOG.md).
 
-Сборке нужен только Python 3.11 или новее. Тестам окон дополнительно нужен wxPython.
+Сборке нужен только Python 3.11 или новее. Тестам дополнительно нужен wxPython.
 
 ```powershell
 python build_addon.py
